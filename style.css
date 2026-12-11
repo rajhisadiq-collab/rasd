@@ -1567,3 +1567,4 @@ mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 @media print{body:not(.printing) .side,body:not(.printing) .top,body:not(.printing) .bnav,body:not(.printing) .demo-bar,body:not(.printing) .qhero,body:not(.printing) .fpanel,body:not(.printing) .qbar,body:not(.printing) .qviz{display:none!important}
   body:not(.printing) .main{margin:0!important}body:not(.printing) .qbody{display:block}}
 .qtable{overflow-x:auto;max-width:100%}.qres{min-width:0}
+.qtable table{min-width:1180px}.qtable td:first-child{min-width:230px}.qtable td:nth-child(2){min-width:200px}.qtable td .chip{white-space:nowrap}
