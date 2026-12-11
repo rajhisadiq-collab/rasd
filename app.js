@@ -210,9 +210,10 @@ function renderShell(){const u=ME;
   $$('.rzB').forEach(b=>b.onclick=()=>{const w=modal('إعادة البيانات التجريبية','<div>سيُحذف كل ما أُدخل في هذا المتصفح، وتُستعاد البيانات الافتراضية.</div>',`<button class="btn btn-g" data-x>إلغاء</button><button class="btn btn-bad" id="rz">إعادة</button>`,'sm');
     $('#rz',w).onclick=()=>{closeModal(w);seed();save();toast('تمت استعادة البيانات الافتراضية');go(PAGE);};});
   go(PAGE);}
+const SHORT={dash:'الرئيسية',projects:'الملفات',new:'ملف جديد',config:'التكوين',memos:'المذكرات',members:'الأعضاء',daily:'اليومية',leaves:'الإجازات',announce:'الإعلانات',summary:'الملخص'};
 function renderNav(){const N=NAV(),bn=N.length<=5?N:[...N.slice(0,4),{id:'_more',ic:'menu',t:'المزيد'}];
   $('#bnav').innerHTML=bn.map(n=>{const c=badge(n),on=n.id==='_more'?!N.slice(0,4).some(x=>x.id===PAGE):PAGE===n.id;
-    return `<a class="${on?'on':''}" ${n.id==='_more'?'data-more':`data-go="${n.id}"`}><span class="ic">${I(n.ic)}</span><span>${n.t}</span>${c?`<span class="bd">${c}</span>`:''}</a>`;}).join('');
+    return `<a class="${on?'on':''}" ${n.id==='_more'?'data-more':`data-go="${n.id}"`}><span class="ic">${I(n.ic)}</span><span>${SHORT[n.id]||n.t}</span>${c?`<span class="bd">${c}</span>`:''}</a>`;}).join('');
   $('#nav').innerHTML=N.map((n,i)=>{const c=badge(n);return `${n.sec?'<div class="nav-sec" style="padding:14px 12px 6px;font-size:11px;opacity:.5">الشؤون الإدارية</div>':''}<a class="${PAGE===n.id?'on':''}" data-go="${n.id}"><span class="ic">${I(n.ic)}</span>${n.t}${c?`<span class="bd">${c}</span>`:''}</a>`;}).join('');
   const b=$('#bellB .bd'),n=unread();if(b){b.textContent=n>99?'99+':n;b.style.display=n?'':'none';}
   const o=$('#offs');if(o)o.textContent=D.dayOffset?'(مُقدَّم '+D.dayOffset+' يوماً)':'';}
@@ -540,7 +541,7 @@ PAGES.dash=()=>{if(ME.role!=='mem')return _dash();
       <div class="${today?'todayok':'todayno'}">${I(today?'check':'alert',14)} ${today?'قُدِّم تقرير اليوم':'لم يُقدَّم تقرير اليوم بعد'}</div></div>
     <div class="engact"><button class="btn btn-gold" data-newdr>${I('file',17)} تقرير اليوم</button><button class="btn" data-newdr="visit" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)">${I('briefcase',17)} زيارة ميدانية</button></div></div>
   <div class="grid g4 mt">${[['تقاريري هذا الشهر',mine.filter(x=>x.date.slice(0,7)===isoD(now()).slice(0,7)).length,'var(--info-soft)','file'],['الزيارات الميدانية',mine.filter(x=>x.kind==='visit').length,'var(--primary-soft)','briefcase'],['بانتظار الاعتماد',mine.filter(x=>x.status==='pending').length,'var(--warn-soft)','hourglass'],['رصيد الإجازة السنوية',ANNUAL-usedAnnual(ME.u),'var(--gold-soft)','leave']].map(([t,v,bg,ic],i)=>`<div class="card stat" style="animation-delay:${i*.05}s"><div class="ico" style="background:${bg}">${I(ic,18)}</div><div class="k">${t}</div><div class="v" data-count="${v}">0</div></div>`).join('')}</div>
-  <div class="grid g2 mt" style="grid-template-columns:1fr 1fr">
+  <div class="grid g2 mt">
     <div class="card"><h3>${I('alert',18)} تقارير مُعادة للاستيفاء<span class="r">${ret.length}</span></h3>${ret.length?ret.map(drRow).join(''):emptyB('check','لا توجد تقارير مُعادة')}</div>
     <div class="card"><h3>${I('briefcase',18)} المشروعات المحالة لإدارتكم<span class="r">${L.length}</span></h3>${L.length?L.slice(0,6).map((p,i)=>`<div class="list-item" style="animation-delay:${i*30}ms" data-p="${p.id}"><div class="li-main"><b>${esc(names(p).p)}</b><small>${stage(p)[0]} · ${esc(p.no)}</small></div><span class="chip ${RST[last(p).status][1]}">${RST[last(p).status][0]}</span></div>`).join(''):emptyB('inbox','لا توجد مشروعات')}</div>
   </div>`;bindRows();bindDr();};
@@ -614,7 +615,7 @@ function lvRow(x,i=0){const u=userBy(x.by),s=LVS[x.status];
 PAGES.leaves=()=>{let L=ME.role==='mem'?D.leaves.filter(x=>x.by===ME.u):ME.role==='fahs'?D.leaves.filter(x=>userBy(x.by).mgr===ME.u):D.leaves.slice();L.sort((a,b)=>b.at-a.at);
   const act=leaveAction(),tabs=ME.role==='mem'?[['all','طلباتي',L]]:[['act','بحاجة إلى إجرائي',act],['open','قيد الإجراء',L.filter(x=>['mgr','sec','gm'].includes(x.status))],['all','الكل',L]];
   if(!tabs.find(t=>t[0]===LTAB))LTAB=tabs[0][0];const cur=tabs.find(t=>t[0]===LTAB)[2];
-  const bal=ME.role==='mem'?`<div class="grid g3 mb" style="grid-template-columns:repeat(3,1fr)">${[['الرصيد السنوي',ANNUAL],['المستخدم والمحجوز',usedAnnual(ME.u)],['المتبقي',ANNUAL-usedAnnual(ME.u)]].map(([t,v],i)=>`<div class="card stat" style="animation-delay:${i*.05}s"><div class="k">${t}</div><div class="v"><span data-count="${v}">0</span> <small>أيام عمل</small></div></div>`).join('')}</div>
+  const bal=ME.role==='mem'?`<div class="grid kpi3 mb">${[['الرصيد السنوي',ANNUAL],['المستخدم والمحجوز',usedAnnual(ME.u)],['المتبقي',ANNUAL-usedAnnual(ME.u)]].map(([t,v],i)=>`<div class="card stat" style="animation-delay:${i*.05}s"><div class="k">${t}</div><div class="v"><span data-count="${v}">0</span> <small>أيام عمل</small></div></div>`).join('')}</div>
     <div class="req-types">${Object.entries(LVT).map(([k,t],i)=>`<button class="rtype" style="animation-delay:${i*60}ms" data-newlv="${k}"><div class="e">${I(k==='sick'?'alert':k==='emergency'?'clock':'leave',30)}</div><b>${t}</b></button>`).join('')}</div>`:'';
   $('#page').innerHTML=`${bal}<div class="tabs ${bal?'mt':''}">${tabs.map(t=>`<button class="${LTAB===t[0]?'on':''}" data-lt="${t[0]}">${t[1]}${t[2].length&&t[0]!=='all'?`<span class="bd">${t[2].length}</span>`:''}</button>`).join('')}</div>
     <div class="card" style="padding:6px">${cur.length?cur.map(lvRow).join(''):emptyB('leave','لا توجد طلبات')}</div>`;
