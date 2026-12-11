@@ -1,17 +1,18 @@
 'use strict';
 /* =========================================================
-   رصد — متابعة العقود والمشروعات (نسخة تجريبية بواجهة أمين)
+   رصد — متابعة العطاءات والعقود والمشروعات (نسخة تجريبية)
    البيانات وهمية وتُحفظ في متصفحك فقط (localStorage)
    ========================================================= */
 const ICONS={"alert":"<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>","users2":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.8\"/><path d=\"M16 14.2A6 6 0 0 1 22 20\"/>","chev":"<path d=\"m6 9 6 6 6-6\"/>","like":"<path d=\"M7 10v11H3V10z\"/><path d=\"M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7\"/>","mic":"<rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8\"/>","home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>","pen":"<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/>","send":"<path d=\"m22 2-7 20-4-9-9-4Z\"/><path d=\"M22 2 11 13\"/>","inbox":"<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","chart":"<path d=\"M3 3v18h18\"/><path d=\"M8 17v-4\"/><path d=\"M13 17V9\"/><path d=\"M18 17V6\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7\"/><path d=\"M18 14a6 6 0 0 1 4 7\"/>","gear":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>","calendar":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2\"/><path d=\"M16 2.5v4M8 2.5v4M3 10h18\"/>","clipboard":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M9 12h6M9 16h4\"/>","file":"<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6M8 13h8M8 17h5\"/>","leave":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2\"/><path d=\"M16 2.5v4M8 2.5v4M3 10h18\"/><path d=\"m9 15.5 2 2 4-4\"/>","exit":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","bell":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>","print":"<path d=\"M6 9V2h12v7\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\"/>","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5M12 15V3\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","key":"<circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"/><path d=\"m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3\"/>","sign":"<path d=\"M3 17c3-3 4-9 6-9s-1 9 2 9 3-4 5-4 2 3 5 3\"/><path d=\"M3 21h18\"/>","search":"<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>","menu":"<path d=\"M4 6h16M4 12h16M4 18h16\"/>","award":"<circle cx=\"12\" cy=\"8\" r=\"6\"/><path d=\"M15.5 13 17 22l-5-3-5 3 1.5-9\"/>","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","trash":"<path d=\"M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6\"/>","eye":"<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","dot":"<circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/>","briefcase":"<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/>","msg":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 16v-4M12 8h.01\"/>","logout":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>","hourglass":"<path d=\"M6 2h12M6 22h12M7 2c0 5 10 5 10 10S7 17 7 22M17 2c0 5-10 5-10 10s10 5 10 10\"/>","clip":"<path d=\"m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5\"/>","play":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m10 8.5 5.5 3.5-5.5 3.5z\"/>","refresh":"<path d=\"M20 11a8 8 0 0 0-14.9-3.5L4 9\"/><path d=\"M4 4v5h5\"/><path d=\"M4 13a8 8 0 0 0 14.9 3.5L20 15\"/><path d=\"M20 20v-5h-5\"/>","x":"<path d=\"M18 6 6 18M6 6l12 12\"/>","star":"<path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z\"/>","undo":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h11a5 5 0 0 1 0 10h-3\"/>","report":"<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/><path d=\"m9 15 2 2 4-4\"/>","copy":"<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3\"/>","bellx":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>","phone":"<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2.5\"/><path d=\"M11 18h2\"/>","share":"<path d=\"M12 3v12\"/><path d=\"m8 7 4-4 4 4\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/>","plusq":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M12 8v8M8 12h8\"/>","book":"<path d=\"M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z\"/><path d=\"M4 21.5A2.5 2.5 0 0 1 6.5 19H20\"/><path d=\"M9 7h7M9 11h5\"/>","shield":"<path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"/><path d=\"M12 8v5M12 16.5v.01\"/>"};
 const APP={name:'رصد',tag:'منظومة متابعة العطاءات والعقود والمشروعات',short:'متابعة العطاءات والعقود'};
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const KEY='rasd_demo_v4',SESSION='rasd_demo_user',DAY=86400000,LIMIT=30,DEMO_PW='1234';
+const KEY='rasd_demo_v5',SESSION='rasd_demo_user',DAY=86400000,LIMIT=30,DEMO_PW='1234';
 const USERS={
   amina:{id:1,u:'amina',name:'الأمينة الإدارية',role:'sec'},
   gm:{id:2,u:'gm',name:'المدير العام',role:'gm'},
-  fahs:{id:3,u:'fahs',name:'نصرالدين سليمان',role:'fahs'}};
-const ROLE={sec:'أمينة إدارية',gm:'المدير العام',fahs:'مدير إدارة فحص العقود'};
+  fahs:{id:3,u:'fahs',name:'نصرالدين سليمان',role:'fahs'},
+  khaled:{id:4,u:'khaled',name:'خالد الورفلي',role:'mem',mgr:'fahs'}};
+const ROLE={sec:'أمينة إدارية',gm:'المدير العام',fahs:'مدير إدارة فحص العقود',mem:'عضو بإدارة فحص العقود'};
 const DEPS={fahs:{name:'إدارة فحص العقود',mgr:'أ. نصرالدين سليمان',lead:true},pay:{name:'إدارة مراجعة الدفعات',mgr:'أ. ناصر دايرالليل'},exec:{name:'إدارة متابعة تنفيذ المشروعات',mgr:'أ. يوسف الشهوبي'}};
 const RST={gm:['قيد التهميش لدى المدير العام','ch-gold'],study:['قيد الدراسة لدى الإدارات المختصة','ch-info'],approved:['صدرت الموافقة','ch-ok'],rejected:['صدر الرفض','ch-bad']};
 const KIND={tender:'العطاء',contract:'العقد',both:'العطاء والعقد'};
@@ -25,6 +26,7 @@ const initials=n=>{const p=(n||'').trim().split(/\s+/),f=w=>!w?'':(w.startsWith(
 const av=(u,size=40)=>`<div class="av" style="background:${AVC[u.id%AVC.length]};width:${size}px;height:${size}px">${esc(initials(u.name))}</div>`;
 const uid=()=>Math.random().toString(36).slice(2,10);
 const dys=n=>n===1?'يوم واحد':n===2?'يومان':(n>=3&&n<=10)?n+' أيام':n+' يوماً';
+const dysW=n=>n===1?'يوم عمل واحد':n===2?'يوما عمل':(n>=3&&n<=10)?n+' أيام عمل':n+' يوم عمل';
 const money=v=>Number(v||0).toLocaleString('en-US')+' د.ل';
 const userBy=u=>u==='system'?{id:5,name:'المنظومة'}:Object.values(USERS).find(x=>x.u===u)||{id:0,name:'—'};
 
@@ -54,7 +56,7 @@ function seed(){
   const M=[m('وزارة الصحة',[['جهاز تنفيذ مشروعات الصحة',['صيانة مستشفى طرابلس المركزي','إنشاء مركز صحي — سوق الجمعة']]]),
     m('وزارة المواصلات',[['مصلحة الطرق والجسور',['إعادة رصف طريق الشط']]]),
     m('وزارة الإسكان والتعمير',[['جهاز الإسكان والمرافق',['إنشاء 200 وحدة سكنية — تاجوراء','صيانة مجمع إداري — جنزور']]])];
-  D={v:4,dayOffset:0,seq:5,ministries:M,projects:[],notifs:[]};
+  D={v:5,daily:[],leaves:[],dayOffset:0,seq:5,ministries:M,projects:[],notifs:[]};
   const [h,tr,ho]=M,ann='يُحال إلى الإدارات المختصة للدراسة وإبداء الرأي، على أن تتولى إدارة فحص العقود رئاسة الدراسة وإصدار القرار.';
   const rv=(kind,at,o)=>Object.assign({id:uid(),kind,submittedAt:at,status:'study',annotation:ann,referred:['fahs','pay','exec'],depNotes:{},decision:null,addressed:false},o);
   const pj=(mi,pi,ago,o)=>Object.assign({id:uid(),ministryId:mi.id,entityId:mi.entities[0].id,projectId:mi.entities[0].projects[pi].id,createdAt:t-ago*DAY,createdBy:'amina',
@@ -75,8 +77,9 @@ function seed(){
   const p5=pj(h,1,9,{no:'رصد-2026-0005',location:'سوق الجمعة',tender:T('ج ت ص/1402',10,[fdoc('كراسة الشروط.pdf','pdf'),fdoc('مخطط الموقع.pdf','pdf')])});
   p5.reviews.push(rv('tender',p5.createdAt,{referredAt:t-7*DAY,depNotes:{pay:{text:'لم يتضمن جدول الدفعات المقترح نسبة ضمان حسن التنفيذ المحتجزة، ويُوصى بإضافة بند ضمان بنسبة 5% من قيمة كل مستخلص.',at:t-3*DAY}}}));
   D.projects=[p1,p2,p3,p4,p5];
+  seedAdmin(t,p3,p5);
 }
-function load(){try{D=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){D=null;}if(!D||D.v!==4){seed();save();}}
+function load(){try{D=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){D=null;}if(!D||D.v!==5){seed();save();}}
 
 /* ---------------- الحالة والمدة ---------------- */
 const last=p=>p.reviews[p.reviews.length-1];
@@ -105,7 +108,7 @@ function checkDeadlines(){let ch=false;D.projects.forEach(p=>{if(tenderRv(p).ref
   if(t.el>LIMIT&&!p.al.x){p.al.x=1;ch=true;notify(['gm','fahs','amina'],'انتهت المهلة القانونية — '+p.no,names(p).p+' · انقضت ثلاثون يوماً من تاريخ كتاب العطاء دون تهميش وإحالة','remind',p.id);
     p.log.push({at:now(),by:'system',text:'انتهت المهلة القانونية (30 يوماً من تاريخ كتاب العطاء) دون تهميش وإحالة'});}});if(ch)save();}
 const unread=()=>D.notifs.filter(n=>n.to===ME.u&&!n.read).length;
-const visible=p=>ME.role!=='fahs'||p.reviews.some(r=>r.referred.includes('fahs'));
+const visible=p=>!['fahs','mem'].includes(ME.role)||p.reviews.some(r=>r.referred.includes('fahs'));
 function needsAction(p){const r=last(p);if(!r)return false;
   if(ME.role==='gm')return r.status==='gm'||(r.status==='rejected'&&!r.addressed);
   if(ME.role==='fahs')return r.status==='study'&&r.referred.includes('fahs');
@@ -125,7 +128,7 @@ function docsHtml(docs,rm){if(!docs||!docs.length)return '<div class="muted" sty
 function dropZone(id,label){return `<label class="dz" for="${id}">${I('clip',22)}<b>${label}</b><small>ملفات PDF أو صور — يمكن اختيار أكثر من ملف</small><input type="file" id="${id}" multiple accept="application/pdf,image/*" hidden></label>`;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||e.target.closest('[data-rm]'))return;const img=b.querySelector('img');if(!img)return;
   modal(esc(b.title),`<img src="${img.src}" alt="${esc(b.title)}" style="width:100%;border-radius:12px">`,'','sm');});
-/* ---------------- أدوات الواجهة (من أمين) ---------------- */
+/* ---------------- أدوات الواجهة ---------------- */
 function toast(msg,bad){const t=$('#toast');t.textContent=msg;t.className='toast on'+(bad?' bad':'');clearTimeout(toast._t);toast._t=setTimeout(()=>t.className='toast',2400);}
 function modal(title,body,foot='',cls=''){const w=document.createElement('div');w.className='modal-wrap';
   w.innerHTML=`<div class="modal ${cls}"><div class="mh"><h3>${title}</h3><button class="x" data-x aria-label="إغلاق">✕</button></div><div class="mb2">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div>`;
@@ -177,13 +180,13 @@ function logout(){ME=null;try{sessionStorage.removeItem(SESSION);}catch(e){}MS.s
 function confirmLogout(){const w=modal('تسجيل الخروج','<div style="font-size:15px">هل تودّ تسجيل الخروج من حسابك؟</div>',`<button class="btn btn-g" data-x>إلغاء</button><button class="btn btn-bad" id="lgo">${I('logout',16)} تسجيل الخروج</button>`,'sm');
   $('#lgo',w).onclick=()=>{closeModal(w);logout();};}
 
-/* ---------------- الهيكل (مطابق لأمين) ---------------- */
+/* ---------------- الهيكل ---------------- */
 function NAV(){const r=ME.role,L=[{id:'dash',ic:'home',t:r==='gm'?'لوحة التحكم':'الرئيسية'},{id:'projects',ic:'inbox',t:'ملفات المشروعات',b:1}];
   if(r==='sec')L.push({id:'new',ic:'plus',t:'فتح ملف مشروع'},{id:'config',ic:'gear',t:'التكوين'});
-  L.push({id:'daily',ic:'calendar',t:'الأعمال اليومية'},{id:'leaves',ic:'leave',t:'الإجازات'},{id:'announce',ic:'msg',t:'الإعلانات'},{id:'summary',ic:'chart',t:'الملخص السنوي'});return L;}
+  L.push({id:'daily',ic:'calendar',t:r==='mem'?'أعمالي اليومية':'الأعمال اليومية',b:2,sec:1},{id:'leaves',ic:'leave',t:r==='mem'?'إجازاتي':'الإجازات',b:3},{id:'announce',ic:'msg',t:'الإعلانات'},{id:'summary',ic:'chart',t:'الملخص السنوي'});return L;}
 const TITLES={dash:['الرئيسية',''],projects:['ملفات المشروعات','العطاءات والعقود الواردة من الوزارات والجهات'],new:['فتح ملف مشروع','قيد العطاء، وإرفاق العقد عند توفره'],config:['التكوين','الوزارات › الجهات › المشروعات'],
-  daily:['الأعمال اليومية','وفق منظومة أمين'],leaves:['الإجازات','وفق منظومة أمين'],announce:['الإعلانات','وفق منظومة أمين'],summary:['الملخص السنوي','وفق منظومة أمين']};
-function badge(n){return n.b?D.projects.filter(p=>visible(p)&&needsAction(p)).length:0;}
+  daily:['الأعمال اليومية','التقارير اليومية للأعضاء والمهندسين، ومنها الزيارات الميدانية للمشروعات'],leaves:['الإجازات','طلبات الإجازة وتسلسل اعتمادها'],announce:['الإعلانات','قيد الإعداد'],summary:['الملخص السنوي','قيد الإعداد']};
+function badge(n){return n.b===1?D.projects.filter(p=>visible(p)&&needsAction(p)).length:n.b===2?dailyAction().length:n.b===3?leaveAction().length:0;}
 function renderShell(){const u=ME;
   $('#app').innerHTML=`<div class="shell">
     <aside class="side" id="side">
@@ -208,19 +211,19 @@ function renderShell(){const u=ME;
 function renderNav(){const N=NAV(),bn=N.length<=5?N:[...N.slice(0,4),{id:'_more',ic:'menu',t:'المزيد'}];
   $('#bnav').innerHTML=bn.map(n=>{const c=badge(n),on=n.id==='_more'?!N.slice(0,4).some(x=>x.id===PAGE):PAGE===n.id;
     return `<a class="${on?'on':''}" ${n.id==='_more'?'data-more':`data-go="${n.id}"`}><span class="ic">${I(n.ic)}</span><span>${n.t}</span>${c?`<span class="bd">${c}</span>`:''}</a>`;}).join('');
-  $('#nav').innerHTML=N.map((n,i)=>{const c=badge(n);return `${i===N.length-4?'<div class="nav-sec" style="padding:14px 12px 6px;font-size:11px;opacity:.5">من منظومة أمين</div>':''}<a class="${PAGE===n.id?'on':''}" data-go="${n.id}"><span class="ic">${I(n.ic)}</span>${n.t}${c?`<span class="bd">${c}</span>`:''}</a>`;}).join('');
+  $('#nav').innerHTML=N.map((n,i)=>{const c=badge(n);return `${n.sec?'<div class="nav-sec" style="padding:14px 12px 6px;font-size:11px;opacity:.5">الشؤون الإدارية</div>':''}<a class="${PAGE===n.id?'on':''}" data-go="${n.id}"><span class="ic">${I(n.ic)}</span>${n.t}${c?`<span class="bd">${c}</span>`:''}</a>`;}).join('');
   const b=$('#bellB .bd'),n=unread();if(b){b.textContent=n>99?'99+':n;b.style.display=n?'':'none';}
   const o=$('#offs');if(o)o.textContent=D.dayOffset?'(مُقدَّم '+D.dayOffset+' يوماً)':'';}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a||!ME)return;e.preventDefault();go(a.dataset.go);$('#side')?.classList.remove('open');$('#scrim')?.classList.remove('on');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||!ME)return;D.dayOffset+=+b.dataset.day;save();toast('قُدِّم التاريخ '+b.dataset.day+' يوم لأغراض التجربة');go(PAGE,true);});
 function go(page,soft){PAGE=page;checkDeadlines();renderNav();const [t,c]=TITLES[page]||[page,''];
   $('#ptitle').textContent=page==='dash'&&ME.role==='gm'?'لوحة التحكم':t;$('#pcrumb').textContent=c||ROLE[ME.role]+' · '+ME.name;document.title=t+' — '+APP.name;
-  $('#ptools').innerHTML=ME.role==='sec'&&['dash','projects'].includes(page)?`<button class="btn btn-p btn-s" data-go="new">${I('plus',16)} فتح ملف مشروع</button>`:'';
+  $('#ptools').innerHTML=ME.role==='sec'&&['dash','projects'].includes(page)?`<button class="btn btn-p btn-s" data-go="new">${I('plus',16)} فتح ملف مشروع</button>`:ME.role==='mem'&&['dash','daily'].includes(page)?`<button class="btn btn-p btn-s" data-newdr>${I('file',16)} تقرير اليوم</button>`:'';
   const pg=$('#page');if(!soft){pg.style.animation='none';pg.offsetHeight;pg.style.animation='';}
   PAGES[page]();kick(pg);}
 function toggleTheme(){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme);}catch(e){}}
 
-/* ---------------- الإشعارات (مطابقة لأمين) ---------------- */
+/* ---------------- الإشعارات ---------------- */
 function closePop(){$$('.hpop').forEach(x=>x.remove());}
 document.addEventListener('click',e=>{if(!e.target.closest('.hpop')&&!e.target.closest('.hbtn'))closePop();});
 const NIC={new:'file',refer:'send',decision:'check',pay:'download',msg:'msg',remind:'clock'};
@@ -231,7 +234,7 @@ function openBell(){if($('#npop')){closePop();return;}closePop();
     <div class="nt"><b>${esc(n.title)}</b>${n.body?`<small>${esc(n.body)}</small>`:''}<em>${timeAgo(n.at)}</em></div></div>`).join(''):`<div class="empty" style="padding:30px"><div class="e">${I('bellx',30)}</div>لا توجد إشعارات</div>`}</div>`;
   document.body.appendChild(p);
   $('#nall',p).onclick=()=>{L.forEach(n=>n.read=true);save();$$('.ni',p).forEach(x=>x.classList.remove('unread'));renderNav();};
-  $$('[data-ni]',p).forEach(el=>el.onclick=()=>{const n=L.find(x=>x.id===el.dataset.ni);n.read=true;save();closePop();renderNav();if(n.pid)openProject(n.pid);});}
+  $$('[data-ni]',p).forEach(el=>el.onclick=()=>{const n=L.find(x=>x.id===el.dataset.ni);n.read=true;save();closePop();renderNav();if(n.pid)openProject(n.pid);else if(n.lv)openLeave(n.lv);else if(n.dr)go('daily');});}
 function openMe(){if($('#mpop')){closePop();return;}closePop();const u=ME,p=document.createElement('div');p.className='hpop mpop';p.id='mpop';
   p.innerHTML=`<div class="mp-u">${av(u,44)}<div><b>${esc(u.name)}</b><small>${ROLE[u.role]}</small></div></div>
     <button data-mp="theme">${I('moon',18)} الوضع الليلي / النهاري</button><button data-mp="out" class="out">${I('logout',18)} تسجيل الخروج</button>`;
@@ -339,7 +342,7 @@ function ncTimer(){const st=fromIso(F.t.refDate),el=Math.max(1,Math.floor((daySt
     <div class="muted" style="font-size:12.5px;line-height:1.8">تُحتسب المهلة من تاريخ كتاب العطاء: ${dLong(st)}<br>وتنتهي في: ${dLong(st+(LIMIT-1)*DAY)}<br>ولا يوقفها إلا تهميش المدير العام وإحالته.</div>
     ${dl?`<div class="chip ch-warn mt" style="white-space:normal">يُقيَّد الملف بعد ${dys(dl)} من تاريخ الكتاب، ويُثبت التأخير في القيد</div>`:''}`;}
 function bindDocs(inp,box,arr){const i=$('#'+inp);if(!i)return;
-  i.onchange=async()=>{const n=await readFiles(i.files);arr.push(...n);i.value='';$('#'+box).innerHTML=docsHtml(arr,1);toast('أُرفق '+n.length+' ملف');};
+  i.onchange=async()=>{const n=await readFiles(i.files);arr.push(...n);i.value='';$('#'+box).innerHTML=docsHtml(arr,1);toast(n.length===1?'أُرفق ملف واحد':'أُرفق عدد ('+n.length+') من الملفات');};
   $('#'+box).onclick=e=>{const r=e.target.closest('[data-rm]');if(!r)return;e.stopPropagation();const k=arr.findIndex(d=>d.id===r.dataset.rm);if(k>=0)arr.splice(k,1);$('#'+box).innerHTML=docsHtml(arr,1);};}
 document.addEventListener('input',e=>{if(!F||PAGE!=='new')return;const d=e.target.dataset||{};
   if(d.f)F[d.f]=e.target.value;else if(d.t){F.t[d.t]=e.target.value;if(d.t==='refDate'&&e.target.value&&$('#ncT'))$('#ncT').innerHTML=ncTimer();}else if(d.c){F.c[d.c]=e.target.value;if(d.c==='value'){const w=e.target.closest('.card').querySelector('.vw');if(w)w.textContent=tafqeet(e.target.value.replace(/\D/g,''));}}});
@@ -377,9 +380,8 @@ PAGES.config=()=>{if(ME.role!=='sec'){$('#page').innerHTML=emptyB('key','هذه 
       save();closeModal(w);toast('تمت الإضافة');go('config',true);};
     $('#nok',w).onclick=ok;i.onkeydown=ev=>{if(ev.key==='Enter')ok();};});};
 
-['daily','leaves','announce','summary'].forEach(k=>PAGES[k]=()=>{const ic={daily:'calendar',leaves:'leave',announce:'msg',summary:'chart'}[k];
-  $('#page').innerHTML=`<div class="card soonp"><div class="empty"><div class="e">${I(ic,40)}</div><b style="font-size:17px;color:var(--text)">${TITLES[k][0]}</b><br>
-  يُنقل هذا القسم من منظومة أمين بمواصفاته ذاتها، ويُفعَّل في مرحلة التشغيل على الخادم.</div></div>`;});
+['announce','summary'].forEach(k=>PAGES[k]=()=>{const ic={announce:'msg',summary:'chart'}[k];
+  $('#page').innerHTML=`<div class="card soonp"><div class="empty"><div class="e">${I(ic,40)}</div><b style="font-size:17px;color:var(--text)">${TITLES[k][0]}</b><br>هذا القسم قيد الإعداد.</div></div>`;});
 
 /* ---------- ملف المشروع ---------- */
 let CT='stages';
@@ -388,14 +390,14 @@ function openProject(id){const p=D.projects.find(x=>x.id===id);if(!p||!visible(p
 function renderPM(w){const p=D.projects.find(x=>x.id===w.dataset.pid),n=names(p),t=timer(p),r=last(p),st=RST[r.status],sg=stage(p);
   const txt=t.frozen?(t.over?'اتُّخذ الإجراء القانوني بعد انتهاء المهلة (اليوم '+t.el+')':'اتُّخذ الإجراء القانوني في اليوم '+t.el+' من المهلة'):t.over?'انتهت المهلة القانونية':t.left>1?'متبقٍّ '+dys(t.left)+' على انتهاء المهلة القانونية':t.left===1?'متبقٍّ يوم واحد على انتهاء المهلة القانونية':'اليوم آخر أيام المهلة القانونية';
   const dl=entryDelay(p);
-  const ring=Math.min(1,t.el/LIMIT)*170,tabs=[['stages','المراحل والقرارات'],['pay','المستخلصات ('+p.payments.length+')'],['data','بيانات المشروع'],['chat','المراسلات ('+p.messages.length+')'],['log','سجل الإجراءات']];
+  const ring=Math.min(1,t.el/LIMIT)*170,tabs=[['stages','المراحل والقرارات'],['pay','المستخلصات ('+p.payments.length+')'],['visits','الزيارات الميدانية ('+D.daily.filter(x=>x.pid===p.id&&x.status!=='returned').length+')'],['data','بيانات المشروع'],['chat','المراسلات ('+p.messages.length+')'],['log','سجل الإجراءات']];
   $('.mb2',w).innerHTML=`
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><span class="chip ${sg[1]}">${sg[0]}</span><span class="chip ${st[1]}">${st[0]}</span><span class="chip ch-n">${esc(p.no)}</span><span class="muted" style="font-size:13px">${esc(n.m)} › ${esc(n.e)}</span></div>
     <div class="tmr ${t.k}"><svg width="58" height="58" viewBox="0 0 64 64" role="img" aria-label="اليوم ${t.el} من 30"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="${ring} 170" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Tajawal">${t.el}</text></svg>
       <div><b>${txt}</b><small>تاريخ كتاب العطاء ${dLong(fromIso(p.tender.refDate))} · انتهاء المهلة ${dLong(t.deadline)}${t.frozen?' · التهميش والإحالة '+dLong(tenderRv(p).referredAt):''}${dl?' · قُيِّد في المنظومة بعد '+dys(dl)+' من تاريخ الكتاب':''}</small></div></div>
     <div class="card mt" style="padding:12px 14px">${stepsOf(p)}</div>
     <div class="tabs mt">${tabs.map(([k,l])=>`<button class="${CT===k?'on':''}" data-pm="${k}">${l}</button>`).join('')}</div>
-    <div>${({stages:pmStages,pay:pmPay,data:pmData,chat:pmChat,log:pmLog})[CT](p)}</div>`;
+    <div>${({stages:pmStages,pay:pmPay,visits:pmVisits,data:pmData,chat:pmChat,log:pmLog})[CT](p)}</div>`;
   const f=pmFoot(p);let mf=$('.mf',w);if(f){if(!mf){mf=document.createElement('div');mf.className='mf';$('.modal',w).appendChild(mf);}mf.innerHTML=f;}else if(mf)mf.remove();
   $$('[data-pm]',w).forEach(b=>b.onclick=()=>{CT=b.dataset.pm;renderPM(w);});bindPM(w,p);}
 function tenderCard(p){const t=p.tender;return `<div class="card"><h3>${I('file',18)} العطاء<span class="r">الإشاري ${esc(t.ref)} · ورد ${esc(t.refDate)}</span></h3>
@@ -489,6 +491,164 @@ function bindPM(w,p){const r=last(p);
     cs.onclick=send;$('#chatT',w).onkeydown=e=>{if(e.key==='Enter')send();};}}
 const visibleTo=(u,p)=>u!=='fahs'||p.reviews.some(r=>r.referred.includes('fahs'));
 
+
+/* =========================================================
+   الشؤون الإدارية: الأعمال اليومية والإجازات
+   ========================================================= */
+const DRK={visit:'زيارة ميدانية لموقع مشروع',study:'دراسة ملف',meet:'حضور اجتماع',office:'أعمال مكتبية',other:'أخرى'};
+const SITE={ok:['منتظم وفق الجدول الزمني','ch-ok'],late:['متأخر عن الجدول الزمني','ch-warn'],stop:['متوقف','ch-bad']};
+const DRS={pending:['بانتظار اعتماد المدير المباشر','ch-warn'],approved:['معتمد','ch-ok'],returned:['مُعاد للاستيفاء','ch-bad']};
+const LVT={annual:'إجازة سنوية',emergency:'إجازة طارئة',sick:'إجازة مرضية',unpaid:'إجازة بدون مرتب',hajj:'إجازة حج أو عمرة'};
+const LVS={mgr:['لدى المدير المباشر','ch-warn'],sec:['بانتظار إحالة الأمينة الإدارية','ch-info'],gm:['لدى المدير العام للاعتماد','ch-gold'],approved:['معتمدة','ch-ok'],rejected:['مرفوضة','ch-bad']};
+const ANNUAL=30;
+function notifyX(to,title,body,kind,extra){[].concat(to).forEach(u=>D.notifs.push(Object.assign({id:uid(),to:u,title,body,kind,at:now(),read:false},extra)));}
+const myMembers=()=>Object.values(USERS).filter(u=>u.mgr===ME.u).map(u=>u.u);
+const pname=pid=>{const p=D.projects.find(x=>x.id===pid);return p?names(p).p:'—';};
+
+function seedAdmin(t,p3,p5){
+  D.daily=[
+    {id:uid(),by:'khaled',date:isoD(t-6*DAY),at:t-6*DAY,kind:'visit',pid:p3.id,site:'ok',progress:35,text:'تمت معاينة موقع المشروع، وتبيّن انتظام الأعمال وفق الجدول الزمني، واستكمال أعمال الأساسات للبلوكين (أ) و(ب).',docs:[fdoc('صورة الموقع — الأساسات.jpg','img')],status:'approved',review:{by:'fahs',at:t-5*DAY,note:''}},
+    {id:uid(),by:'khaled',date:isoD(t-1*DAY),at:t-1*DAY,kind:'visit',pid:p3.id,site:'late',progress:38,text:'لوحظ تأخر في توريد حديد التسليح، وتوقف العمل في البلوك (ج) منذ ثلاثة أيام. يُوصى بمخاطبة الجهة المالكة.',docs:[fdoc('صورة الموقع — البلوك ج.jpg','img')],status:'pending',review:null},
+    {id:uid(),by:'khaled',date:isoD(t-2*DAY),at:t-2*DAY,kind:'study',pid:p5.id,text:'دراسة مستندات العطاء ومراجعة كراسة الشروط، وإعداد مسودة الملاحظات القانونية.',docs:[],status:'approved',review:{by:'fahs',at:t-2*DAY,note:''}}];
+  D.leaves=[
+    {id:uid(),no:1,by:'khaled',type:'annual',from:isoD(t+10*DAY),to:isoD(t+14*DAY),days:5,reason:'ظروف عائلية',sub:'',at:t-1*DAY,status:'sec',trail:[{by:'khaled',at:t-1*DAY,act:'تقديم الطلب'},{by:'fahs',at:t-1*DAY+3600e3,act:'موافقة المدير المباشر',note:''}]},
+    {id:uid(),no:2,by:'khaled',type:'emergency',from:isoD(t-20*DAY),to:isoD(t-20*DAY),days:1,reason:'مراجعة جهة حكومية',sub:'',at:t-21*DAY,status:'approved',trail:[{by:'khaled',at:t-21*DAY,act:'تقديم الطلب'},{by:'fahs',at:t-21*DAY,act:'موافقة المدير المباشر'},{by:'amina',at:t-21*DAY,act:'إحالة إلى المدير العام'},{by:'gm',at:t-20*DAY,act:'اعتماد الإجازة'}]}];
+  D.lvSeq=2;
+}
+
+/* ---------- الصلاحيات ---------- */
+function dailyAction(){if(ME.role==='fahs')return D.daily.filter(x=>x.status==='pending'&&userBy(x.by).mgr===ME.u);if(ME.role==='mem')return D.daily.filter(x=>x.by===ME.u&&x.status==='returned');return [];}
+function leaveAction(){const L=D.leaves;if(ME.role==='fahs')return L.filter(x=>x.status==='mgr'&&userBy(x.by).mgr===ME.u);if(ME.role==='sec')return L.filter(x=>x.status==='sec');if(ME.role==='gm')return L.filter(x=>x.status==='gm');return [];}
+const workDays=(a,b)=>{let n=0;for(let d=fromIso(a);d<=fromIso(b);d+=DAY){const w=new Date(d).getDay();if(w!==5&&w!==6)n++;}return n;};
+const usedAnnual=u=>D.leaves.filter(x=>x.by===u&&x.type==='annual'&&['approved','gm','sec','mgr'].includes(x.status)).reduce((a,x)=>a+x.days,0);
+
+/* ---------- لوحة العضو ---------- */
+const _dash=PAGES.dash;
+PAGES.dash=()=>{if(ME.role!=='mem')return _dash();
+  const mine=D.daily.filter(x=>x.by===ME.u),today=mine.find(x=>x.date===isoD(now())),L=D.projects.filter(visible),ret=mine.filter(x=>x.status==='returned');
+  $('#page').innerHTML=`
+  <div class="card" style="background:var(--navy);color:#fff;border:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <div style="flex:1;min-width:180px"><div style="opacity:.7;font-size:13px">مرحباً بكم</div><div style="font-size:22px;font-weight:800">${esc(ME.name)}</div>
+      <div class="${today?'todayok':'todayno'}">${I(today?'check':'alert',14)} ${today?'قُدِّم تقرير اليوم':'لم يُقدَّم تقرير اليوم بعد'}</div></div>
+    <div class="engact"><button class="btn btn-gold" data-newdr>${I('file',17)} تقرير اليوم</button><button class="btn" data-newdr="visit" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)">${I('briefcase',17)} زيارة ميدانية</button></div></div>
+  <div class="grid g4 mt">${[['تقاريري هذا الشهر',mine.filter(x=>x.date.slice(0,7)===isoD(now()).slice(0,7)).length,'var(--info-soft)','file'],['الزيارات الميدانية',mine.filter(x=>x.kind==='visit').length,'var(--primary-soft)','briefcase'],['بانتظار الاعتماد',mine.filter(x=>x.status==='pending').length,'var(--warn-soft)','hourglass'],['رصيد الإجازة السنوية',ANNUAL-usedAnnual(ME.u),'var(--gold-soft)','leave']].map(([t,v,bg,ic],i)=>`<div class="card stat" style="animation-delay:${i*.05}s"><div class="ico" style="background:${bg}">${I(ic,18)}</div><div class="k">${t}</div><div class="v" data-count="${v}">0</div></div>`).join('')}</div>
+  <div class="grid g2 mt" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h3>${I('alert',18)} تقارير مُعادة للاستيفاء<span class="r">${ret.length}</span></h3>${ret.length?ret.map(drRow).join(''):emptyB('check','لا توجد تقارير مُعادة')}</div>
+    <div class="card"><h3>${I('briefcase',18)} المشروعات المحالة لإدارتكم<span class="r">${L.length}</span></h3>${L.length?L.slice(0,6).map((p,i)=>`<div class="list-item" style="animation-delay:${i*30}ms" data-p="${p.id}"><div class="li-main"><b>${esc(names(p).p)}</b><small>${stage(p)[0]} · ${esc(p.no)}</small></div><span class="chip ${RST[last(p).status][1]}">${RST[last(p).status][0]}</span></div>`).join(''):emptyB('inbox','لا توجد مشروعات')}</div>
+  </div>`;bindRows();bindDr();};
+
+/* ---------- الأعمال اليومية ---------- */
+let DTAB='act';
+function drRow(x,i=0){const u=userBy(x.by),s=DRS[x.status];
+  return `<div class="req-row" style="animation-delay:${i*35}ms" data-dr="${x.id}">${av(u,44)}
+    <div style="min-width:0"><b>${esc(DRK[x.kind])}</b>${x.pid?` — ${esc(pname(x.pid))}`:''}${x.kind==='visit'&&x.site?` <span class="chip ${SITE[x.site][1]}">${SITE[x.site][0]}</span>`:''}
+      <div class="muted" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ME.role!=='mem'?esc(u.name)+' · ':''}${esc(x.text)}</div></div>
+    <div style="text-align:left"><span class="chip ${s[1]}">${s[0]}</span><div class="muted" style="font-size:11px;margin-top:6px">${dmy(fromIso(x.date))}${x.docs.length?' · '+x.docs.length+' مرفق':''}</div></div></div>`;}
+function bindDr(){$$('[data-dr]').forEach(el=>el.onclick=()=>openDr(el.dataset.dr));$$('[data-newdr]').forEach(b=>b.onclick=()=>newDr(b.dataset.newdr||''));}
+document.addEventListener('click',e=>{const b=e.target.closest('#ptools [data-newdr]');if(b)newDr('');});
+PAGES.daily=()=>{let L;
+  if(ME.role==='mem')L=D.daily.filter(x=>x.by===ME.u);else if(ME.role==='fahs')L=D.daily.filter(x=>userBy(x.by).mgr===ME.u);else L=D.daily.slice();
+  L.sort((a,b)=>b.at-a.at);
+  const tabs=ME.role==='fahs'?[['act','بانتظار اعتمادي',L.filter(x=>x.status==='pending')],['visit','الزيارات الميدانية',L.filter(x=>x.kind==='visit')],['all','الكل',L]]
+    :[['all','الكل',L],['visit','الزيارات الميدانية',L.filter(x=>x.kind==='visit')],['pending','بانتظار الاعتماد',L.filter(x=>x.status==='pending')]];
+  if(!tabs.find(t=>t[0]===DTAB))DTAB=tabs[0][0];const cur=tabs.find(t=>t[0]===DTAB)[2];
+  $('#page').innerHTML=`${ME.role==='mem'?`<div class="req-types">${['visit','study','meet','office'].map((k,i)=>`<button class="rtype" style="animation-delay:${i*60}ms" data-newdr="${k}"><div class="e">${I({visit:'briefcase',study:'file',meet:'users',office:'pen'}[k],30)}</div><b>${DRK[k]}</b><small>${{visit:'معاينة الموقع بالصور ونسبة الإنجاز',study:'دراسة ملف عطاء أو عقد',meet:'محضر أو ملخص اجتماع',office:'أعمال إدارية ومكتبية'}[k]}</small></button>`).join('')}</div>`:''}
+    <div class="tabs ${ME.role==='mem'?'mt':''}">${tabs.map(t=>`<button class="${DTAB===t[0]?'on':''}" data-dt="${t[0]}">${t[1]}${t[2].length&&t[0]!=='all'?`<span class="bd">${t[2].length}</span>`:''}</button>`).join('')}</div>
+    <div class="card" style="padding:6px">${cur.length?cur.map(drRow).join(''):emptyB('file','لا توجد تقارير')}</div>`;
+  $$('[data-dt]').forEach(b=>b.onclick=()=>{DTAB=b.dataset.dt;go('daily',true);});bindDr();};
+function newDr(kind){if(ME.role!=='mem')return;const v={kind:kind||'visit',date:isoD(now()),site:'ok',progress:'',docs:[]};
+  const L=D.projects.filter(visible);
+  const body=()=>`<div class="f2"><div class="field"><label>نوع العمل ${R}</label><select class="inp" id="dK">${Object.entries(DRK).map(([k,t])=>`<option value="${k}" ${v.kind===k?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="field"><label>التاريخ ${R}</label><input class="inp" type="date" id="dD" value="${v.date}"></div></div>
+    <div class="field"><label>المشروع ${v.kind==='visit'?R:'(اختياري)'}</label><select class="inp" id="dP"><option value="">— دون ربط بمشروع —</option>${L.map(p=>`<option value="${p.id}" ${v.pid===p.id?'selected':''}>${esc(names(p).p)} · ${esc(p.no)}</option>`).join('')}</select></div>
+    ${v.kind==='visit'?`<div class="f2"><div class="field"><label>حالة سير الأعمال ${R}</label><select class="inp" id="dS">${Object.entries(SITE).map(([k,s])=>`<option value="${k}" ${v.site===k?'selected':''}>${s[0]}</option>`).join('')}</select></div>
+      <div class="field"><label>نسبة الإنجاز التقديرية (%)</label><input class="inp" id="dG" inputmode="numeric" value="${esc(v.progress)}" placeholder="مثال: 40"></div></div>`:''}
+    <div class="field"><label>${v.kind==='visit'?'نتائج المعاينة والملاحظات':'وصف العمل المنجز'} ${R}</label><textarea class="inp" id="dT" rows="4">${esc(v.text||'')}</textarea></div>
+    <div class="field" style="margin:0"><label>${v.kind==='visit'?'صور الموقع والمستندات':'المرفقات'}</label>${dropZone('dF',v.kind==='visit'?'إرفاق صور الموقع':'إرفاق ملفات')}<div class="mt" id="dDocs">${docsHtml(v.docs,1)}</div></div>`;
+  const w=modal(`${I('file',18)} تقرير العمل اليومي`,body(),`<button class="btn btn-g" data-x>إلغاء</button><button class="btn btn-p" id="dOk">${I('send',16)} إرسال إلى المدير المباشر</button>`);
+  const grab=()=>{v.kind=$('#dK',w).value;v.date=$('#dD',w).value;v.pid=$('#dP',w).value;v.text=$('#dT',w).value;if($('#dS',w)){v.site=$('#dS',w).value;v.progress=$('#dG',w).value;}};
+  const bind=()=>{bindDocs('dF','dDocs',v.docs);$('#dK',w).onchange=()=>{grab();$('.mb2',w).innerHTML=body();bind();};};bind();
+  $('#dOk',w).onclick=()=>{grab();if(!v.date||fromIso(v.date)>now())return toast('تاريخ التقرير غير صحيح',1);if(v.kind==='visit'&&!v.pid)return toast('يتعيّن تحديد المشروع محل الزيارة',1);
+    if(!v.text.trim())return toast('يتعيّن تدوين '+(v.kind==='visit'?'نتائج المعاينة':'وصف العمل المنجز'),1);
+    const g=v.progress===''?null:Math.max(0,Math.min(100,+v.progress||0));
+    const x={id:uid(),by:ME.u,date:v.date,at:now(),kind:v.kind,pid:v.pid||null,site:v.kind==='visit'?v.site:null,progress:v.kind==='visit'?g:null,text:v.text.trim(),docs:v.docs,status:'pending',review:null};
+    D.daily.push(x);if(x.pid){const p=D.projects.find(y=>y.id===x.pid);logp(p,'قُدِّم تقرير '+DRK[x.kind]+' من '+ME.name);}
+    notifyX(ME.mgr,'تقرير يومي بانتظار الاعتماد',ME.name+' · '+DRK[x.kind]+(x.pid?' — '+pname(x.pid):''),'new',{dr:x.id});
+    if(!save()){D.daily.pop();return;}closeModal(w);toast('أُرسل التقرير إلى المدير المباشر');go(PAGE==='dash'?'dash':'daily',true);};}
+function openDr(id){const x=D.daily.find(y=>y.id===id);if(!x)return;const u=userBy(x.by),s=DRS[x.status];
+  const canRev=ME.role==='fahs'&&x.status==='pending'&&u.mgr===ME.u;
+  const w=modal(`${I('file',18)} ${esc(DRK[x.kind])}`,`
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><span class="chip ${s[1]}">${s[0]}</span><span class="chip ch-n">${dLong(fromIso(x.date))}</span></div>
+    <div class="card"><div class="list-item" style="cursor:default;padding:0 0 12px">${av(u,40)}<div class="li-main"><b>${esc(u.name)}</b><small>${ROLE[u.role]}</small></div></div>
+      ${x.pid?`<div class="kv" style="margin-bottom:12px"><div><div class="k">المشروع</div><div class="v"><a href="#" data-openp="${x.pid}">${esc(pname(x.pid))}</a></div></div>${x.kind==='visit'?`<div><div class="k">حالة سير الأعمال</div><div class="v"><span class="chip ${SITE[x.site][1]}">${SITE[x.site][0]}</span></div></div>`:''}</div>`:''}
+      ${x.kind==='visit'&&x.progress!=null?`<div style="font-size:13px" class="muted">نسبة الإنجاز التقديرية: <b style="color:var(--text)">${x.progress}%</b></div><div style="height:8px;border-radius:9px;background:var(--surface2);margin:6px 0 12px;overflow:hidden"><div style="height:100%;width:${x.progress}%;background:var(--primary)"></div></div>`:''}
+      <div style="font-size:14.5px;line-height:1.9;white-space:pre-wrap">${esc(x.text)}</div>${x.docs.length?`<div class="mt">${docsHtml(x.docs)}</div>`:''}</div>
+    ${x.review?`<div class="annot mt"><b>${x.status==='returned'?'سبب الإعادة':'الاعتماد'}:</b> ${esc(userBy(x.review.by).name)} · ${dmy(x.review.at)}${x.review.note?' — '+esc(x.review.note):''}</div>`:''}
+    ${canRev?`<div class="field mt" style="margin-bottom:0"><label>ملاحظة المدير المباشر (إلزامية عند الإعادة)</label><textarea class="inp" id="rvN" rows="2"></textarea></div>`:''}`,
+    canRev?`<button class="btn btn-bad" id="rvR">${I('undo',16)} إعادة للاستيفاء</button><button class="btn btn-ok" id="rvA">${I('check',16)} اعتماد التقرير</button>`:'');
+  const lk=$('[data-openp]',w);if(lk)lk.onclick=e=>{e.preventDefault();openProject(lk.dataset.openp);};
+  if(canRev){const done=(st)=>{const n=$('#rvN',w).value.trim();if(st==='returned'&&!n)return toast('يتعيّن بيان سبب الإعادة',1);
+      x.status=st;x.review={by:ME.u,at:now(),note:n};notifyX(x.by,st==='approved'?'اعتُمد تقريرك اليومي':'أُعيد تقريرك اليومي للاستيفاء',DRK[x.kind]+' · '+dmy(fromIso(x.date))+(n?' — '+n:''),st==='approved'?'decision':'remind',{dr:x.id});
+      save();closeModal(w);toast(st==='approved'?'تم اعتماد التقرير':'أُعيد التقرير للاستيفاء');go(PAGE,true);};
+    $('#rvA',w).onclick=()=>done('approved');$('#rvR',w).onclick=()=>done('returned');}}
+function pmVisits(p){const L=D.daily.filter(x=>x.pid===p.id&&x.status!=='returned').sort((a,b)=>b.at-a.at);
+  return `<div class="card" style="padding:6px">${L.length?L.map(drRow).join(''):emptyB('briefcase','لا توجد زيارات ميدانية أو تقارير مرتبطة بهذا المشروع')}</div>`;}
+document.addEventListener('click',e=>{const el=e.target.closest('.modal [data-dr]');if(el){e.stopPropagation();openDr(el.dataset.dr);}},true);
+
+/* ---------- الإجازات ---------- */
+let LTAB='act';
+function lvSteps(x){const idx={mgr:1,sec:2,gm:3},st=x.status,upto=st==='approved'?3:st==='rejected'?idx[x.rejStage]-1:idx[st]-1,no=st==='rejected'?idx[x.rejStage]:-1;
+  return `<div class="steps">${['تقديم الطلب','المدير المباشر','الأمينة الإدارية','المدير العام'].map((t,k)=>`<div class="step ${k===no?'no':k<=upto?'done':''}"><div class="c">${k===no?'✕':k<=upto?'✓':k+1}</div>${t}</div>`).join('')}</div>`;}
+function lvRow(x,i=0){const u=userBy(x.by),s=LVS[x.status];
+  return `<div class="req-row" style="animation-delay:${i*35}ms" data-lv="${x.id}"><div class="req-ic">${I('leave')}</div>
+    <div style="min-width:0"><b>${LVT[x.type]}</b>${ME.role!=='mem'?' — '+esc(u.name):''}<div class="muted" style="font-size:13px">من ${dmy(fromIso(x.from))} إلى ${dmy(fromIso(x.to))} · ${dysW(x.days)}</div>${lvSteps(x)}</div>
+    <div style="text-align:left"><span class="chip ${s[1]}">${s[0]}</span><div class="muted" style="font-size:11px;margin-top:6px">طلب رقم ${x.no} · ${dmy(x.at)}</div></div></div>`;}
+PAGES.leaves=()=>{let L=ME.role==='mem'?D.leaves.filter(x=>x.by===ME.u):ME.role==='fahs'?D.leaves.filter(x=>userBy(x.by).mgr===ME.u):D.leaves.slice();L.sort((a,b)=>b.at-a.at);
+  const act=leaveAction(),tabs=ME.role==='mem'?[['all','طلباتي',L]]:[['act','بحاجة إلى إجرائي',act],['open','قيد الإجراء',L.filter(x=>['mgr','sec','gm'].includes(x.status))],['all','الكل',L]];
+  if(!tabs.find(t=>t[0]===LTAB))LTAB=tabs[0][0];const cur=tabs.find(t=>t[0]===LTAB)[2];
+  const bal=ME.role==='mem'?`<div class="grid g3 mb" style="grid-template-columns:repeat(3,1fr)">${[['الرصيد السنوي',ANNUAL],['المستخدم والمحجوز',usedAnnual(ME.u)],['المتبقي',ANNUAL-usedAnnual(ME.u)]].map(([t,v],i)=>`<div class="card stat" style="animation-delay:${i*.05}s"><div class="k">${t}</div><div class="v"><span data-count="${v}">0</span> <small>أيام عمل</small></div></div>`).join('')}</div>
+    <div class="req-types">${Object.entries(LVT).map(([k,t],i)=>`<button class="rtype" style="animation-delay:${i*60}ms" data-newlv="${k}"><div class="e">${I(k==='sick'?'alert':k==='emergency'?'clock':'leave',30)}</div><b>${t}</b></button>`).join('')}</div>`:'';
+  $('#page').innerHTML=`${bal}<div class="tabs ${bal?'mt':''}">${tabs.map(t=>`<button class="${LTAB===t[0]?'on':''}" data-lt="${t[0]}">${t[1]}${t[2].length&&t[0]!=='all'?`<span class="bd">${t[2].length}</span>`:''}</button>`).join('')}</div>
+    <div class="card" style="padding:6px">${cur.length?cur.map(lvRow).join(''):emptyB('leave','لا توجد طلبات')}</div>`;
+  $$('[data-lt]').forEach(b=>b.onclick=()=>{LTAB=b.dataset.lt;go('leaves',true);});
+  $$('[data-lv]').forEach(el=>el.onclick=()=>openLeave(el.dataset.lv));$$('[data-newlv]').forEach(b=>b.onclick=()=>newLeave(b.dataset.newlv));};
+const nextWork=()=>{let t=dayStart(now())+DAY;while([5,6].includes(new Date(t).getDay()))t+=DAY;return isoD(t);};
+function newLeave(type){const nw=nextWork();const w=modal(`${I('leave',18)} طلب ${LVT[type]}`,`
+  <div class="f2"><div class="field"><label>من تاريخ ${R}</label><input class="inp" type="date" id="lF" value="${nw}"></div><div class="field"><label>إلى تاريخ ${R}</label><input class="inp" type="date" id="lT" value="${nw}"></div></div>
+  <div class="annot" id="lC" style="margin-bottom:14px"></div>
+  <div class="field"><label>سبب الإجازة ${type==='annual'?'':R}</label><textarea class="inp" id="lR" rows="2"></textarea></div>
+  <div class="field"><label>القائم بالأعمال أثناء الإجازة</label><input class="inp" id="lS" placeholder="اسم الزميل البديل (اختياري)"></div>
+  ${type==='sick'?`<div class="field" style="margin:0"><label>الشهادة الطبية</label>${dropZone('lD','إرفاق الشهادة الطبية')}<div class="mt" id="lDocs"></div></div>`:''}`,
+  `<button class="btn btn-g" data-x>إلغاء</button><button class="btn btn-p" id="lOk">${I('send',16)} تقديم الطلب</button>`,'sm');
+  const docs=[];if(type==='sick')bindDocs('lD','lDocs',docs);
+  const calc=()=>{const a=$('#lF',w).value,b=$('#lT',w).value;if(!a||!b||fromIso(b)<fromIso(a)){$('#lC',w).textContent='تاريخ النهاية يسبق تاريخ البداية';return 0;}
+    const n=workDays(a,b);if(!n){$('#lC',w).textContent='المدة المحددة لا تتضمن أيام عمل';return 0;}const rem=ANNUAL-usedAnnual(ME.u);$('#lC',w).innerHTML=`مدة الإجازة: <b>${dysW(n)}</b> (تُستثنى الجمعة والسبت)${type==='annual'?` · الرصيد المتبقي بعد الطلب: <b>${dysW(Math.max(0,rem-n))}</b>`:''}`;return n;};
+  $('#lF',w).oninput=calc;$('#lT',w).oninput=calc;calc();
+  $('#lOk',w).onclick=()=>{const n=calc();if(!n)return toast('يتعيّن تحديد مدة صحيحة',1);if(type==='annual'&&n>ANNUAL-usedAnnual(ME.u))return toast('مدة الإجازة تتجاوز الرصيد المتبقي',1);
+    const r=$('#lR',w).value.trim();if(type!=='annual'&&!r)return toast('يتعيّن بيان سبب الإجازة',1);
+    D.lvSeq=(D.lvSeq||0)+1;const x={id:uid(),no:D.lvSeq,by:ME.u,type,from:$('#lF',w).value,to:$('#lT',w).value,days:n,reason:r,sub:$('#lS',w).value.trim(),docs,at:now(),status:'mgr',trail:[{by:ME.u,at:now(),act:'تقديم الطلب'}]};
+    D.leaves.push(x);notifyX(ME.mgr,'طلب '+LVT[type]+' بانتظار موافقتكم',ME.name+' · '+dysW(n),'new',{lv:x.id});if(!save()){D.leaves.pop();return;}
+    closeModal(w);toast('قُدِّم الطلب إلى المدير المباشر');go('leaves',true);};}
+function openLeave(id){const x=D.leaves.find(y=>y.id===id);if(!x)return;const u=userBy(x.by),s=LVS[x.status];
+  const can=leaveAction().includes(x),step={mgr:['موافقة المدير المباشر','sec','الأمينة الإدارية'],sec:['إحالة إلى المدير العام','gm','المدير العام'],gm:['اعتماد الإجازة','approved','']}[x.status];
+  const w=modal(`${I('leave',18)} ${LVT[x.type]} — طلب رقم ${x.no}`,`
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="chip ${s[1]}">${s[0]}</span></div>
+    <div class="card" style="padding:12px 14px">${lvSteps(x)}</div>
+    <div class="card mt kv"><div><div class="k">مقدّم الطلب</div><div class="v">${esc(u.name)}</div></div><div><div class="k">الصفة</div><div class="v">${ROLE[u.role]}</div></div>
+      <div><div class="k">من تاريخ</div><div class="v">${dLong(fromIso(x.from))}</div></div><div><div class="k">إلى تاريخ</div><div class="v">${dLong(fromIso(x.to))}</div></div>
+      <div><div class="k">المدة</div><div class="v">${dysW(x.days)}</div></div><div><div class="k">القائم بالأعمال</div><div class="v">${esc(x.sub||'—')}</div></div>
+      ${x.reason?`<div style="grid-column:1/-1"><div class="k">السبب</div><div>${esc(x.reason)}</div></div>`:''}</div>
+    ${x.docs&&x.docs.length?`<div class="card mt">${docsHtml(x.docs)}</div>`:''}
+    <div class="card mt"><h3>${I('clock',18)} مسار الطلب</h3>${x.trail.map(t=>`<div class="list-item" style="cursor:default">${av(userBy(t.by),32)}<div class="li-main"><b>${esc(t.act)}</b><small>${esc(userBy(t.by).name)} · ${dmy(t.at)}${t.note?' — '+esc(t.note):''}</small></div></div>`).join('')}</div>
+    ${can?`<div class="field mt" style="margin-bottom:0"><label>ملاحظة (إلزامية عند الرفض)</label><textarea class="inp" id="lvN" rows="2"></textarea></div>`:''}`,
+    can?`<button class="btn btn-bad" id="lvX">${I('x',16)} رفض الطلب</button><button class="btn btn-ok" id="lvO">${I('check',16)} ${step[0]}</button>`:'');
+  if(!can)return;
+  $('#lvO',w).onclick=()=>{const n=$('#lvN',w).value.trim();x.trail.push({by:ME.u,at:now(),act:step[0],note:n});const prev=x.status;x.status=step[1];
+    if(x.status==='approved')notifyX([x.by,'amina',userBy(x.by).mgr],'اعتُمدت '+LVT[x.type],userBy(x.by).name+' · من '+dmy(fromIso(x.from))+' إلى '+dmy(fromIso(x.to)),'decision',{lv:x.id});
+    else{notifyX(step[1]==='sec'?'amina':'gm','طلب '+LVT[x.type]+' بحاجة إلى إجرائكم',userBy(x.by).name+' · '+step[0],'new',{lv:x.id});notifyX(x.by,'تقدّم طلب إجازتك',step[0],'refer',{lv:x.id});}
+    save();closeModal(w);toast('تم: '+step[0]);go(PAGE,true);};
+  $('#lvX',w).onclick=()=>{const n=$('#lvN',w).value.trim();if(!n)return toast('يتعيّن بيان سبب الرفض',1);x.rejStage=x.status;
+    x.trail.push({by:ME.u,at:now(),act:'رفض الطلب',note:n});x.status='rejected';notifyX(x.by,'رُفض طلب '+LVT[x.type],n,'decision',{lv:x.id});save();closeModal(w);toast('تم رفض الطلب');go(PAGE,true);};}
 /* ---------------- التشغيل ---------------- */
 try{const th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}
 window.addEventListener('storage',ev=>{if(ev.key===KEY&&ME){load();go(PAGE,true);}});
