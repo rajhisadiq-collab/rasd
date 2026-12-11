@@ -6,7 +6,7 @@
 const ICONS={"alert":"<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>","users2":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.8\"/><path d=\"M16 14.2A6 6 0 0 1 22 20\"/>","chev":"<path d=\"m6 9 6 6 6-6\"/>","like":"<path d=\"M7 10v11H3V10z\"/><path d=\"M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7\"/>","mic":"<rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8\"/>","home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>","pen":"<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/>","send":"<path d=\"m22 2-7 20-4-9-9-4Z\"/><path d=\"M22 2 11 13\"/>","inbox":"<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","chart":"<path d=\"M3 3v18h18\"/><path d=\"M8 17v-4\"/><path d=\"M13 17V9\"/><path d=\"M18 17V6\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7\"/><path d=\"M18 14a6 6 0 0 1 4 7\"/>","gear":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>","calendar":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2\"/><path d=\"M16 2.5v4M8 2.5v4M3 10h18\"/>","clipboard":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M9 12h6M9 16h4\"/>","file":"<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6M8 13h8M8 17h5\"/>","leave":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2\"/><path d=\"M16 2.5v4M8 2.5v4M3 10h18\"/><path d=\"m9 15.5 2 2 4-4\"/>","exit":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","bell":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>","print":"<path d=\"M6 9V2h12v7\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\"/>","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5M12 15V3\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","key":"<circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"/><path d=\"m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3\"/>","sign":"<path d=\"M3 17c3-3 4-9 6-9s-1 9 2 9 3-4 5-4 2 3 5 3\"/><path d=\"M3 21h18\"/>","search":"<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>","menu":"<path d=\"M4 6h16M4 12h16M4 18h16\"/>","award":"<circle cx=\"12\" cy=\"8\" r=\"6\"/><path d=\"M15.5 13 17 22l-5-3-5 3 1.5-9\"/>","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","trash":"<path d=\"M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6\"/>","eye":"<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","dot":"<circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/>","briefcase":"<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/>","msg":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 16v-4M12 8h.01\"/>","logout":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>","hourglass":"<path d=\"M6 2h12M6 22h12M7 2c0 5 10 5 10 10S7 17 7 22M17 2c0 5-10 5-10 10s10 5 10 10\"/>","clip":"<path d=\"m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5\"/>","play":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m10 8.5 5.5 3.5-5.5 3.5z\"/>","refresh":"<path d=\"M20 11a8 8 0 0 0-14.9-3.5L4 9\"/><path d=\"M4 4v5h5\"/><path d=\"M4 13a8 8 0 0 0 14.9 3.5L20 15\"/><path d=\"M20 20v-5h-5\"/>","x":"<path d=\"M18 6 6 18M6 6l12 12\"/>","star":"<path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z\"/>","undo":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h11a5 5 0 0 1 0 10h-3\"/>","report":"<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/><path d=\"m9 15 2 2 4-4\"/>","copy":"<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3\"/>","bellx":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>","phone":"<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2.5\"/><path d=\"M11 18h2\"/>","share":"<path d=\"M12 3v12\"/><path d=\"m8 7 4-4 4 4\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/>","plusq":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M12 8v8M8 12h8\"/>","book":"<path d=\"M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z\"/><path d=\"M4 21.5A2.5 2.5 0 0 1 6.5 19H20\"/><path d=\"M9 7h7M9 11h5\"/>","shield":"<path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"/><path d=\"M12 8v5M12 16.5v.01\"/>"};
 const APP={name:'رصد',tag:'منظومة متابعة العطاءات والعقود والمشروعات',short:'متابعة العطاءات والعقود'};
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const KEY='rasd_demo_v5',SESSION='rasd_demo_user',DAY=86400000,LIMIT=30,DEMO_PW='1234';
+const KEY='rasd_demo_v6',SESSION='rasd_demo_user',DAY=86400000,LIMIT=30,DEMO_PW='1234';
 const USERS={
   amina:{id:1,u:'amina',name:'الأمينة الإدارية',role:'sec'},
   gm:{id:2,u:'gm',name:'المدير العام',role:'gm'},
@@ -56,7 +56,7 @@ function seed(){
   const M=[m('وزارة الصحة',[['جهاز تنفيذ مشروعات الصحة',['صيانة مستشفى طرابلس المركزي','إنشاء مركز صحي — سوق الجمعة']]]),
     m('وزارة المواصلات',[['مصلحة الطرق والجسور',['إعادة رصف طريق الشط']]]),
     m('وزارة الإسكان والتعمير',[['جهاز الإسكان والمرافق',['إنشاء 200 وحدة سكنية — تاجوراء','صيانة مجمع إداري — جنزور']]])];
-  D={v:5,daily:[],leaves:[],dayOffset:0,seq:5,ministries:M,projects:[],notifs:[]};
+  D={v:6,daily:[],leaves:[],memos:[],perms:{},dayOffset:0,seq:5,ministries:M,projects:[],notifs:[]};
   const [h,tr,ho]=M,ann='يُحال إلى الإدارات المختصة للدراسة وإبداء الرأي، على أن تتولى إدارة فحص العقود رئاسة الدراسة وإصدار القرار.';
   const rv=(kind,at,o)=>Object.assign({id:uid(),kind,submittedAt:at,status:'study',annotation:ann,referred:['fahs','pay','exec'],depNotes:{},decision:null,addressed:false},o);
   const pj=(mi,pi,ago,o)=>Object.assign({id:uid(),ministryId:mi.id,entityId:mi.entities[0].id,projectId:mi.entities[0].projects[pi].id,createdAt:t-ago*DAY,createdBy:'amina',
@@ -77,9 +77,9 @@ function seed(){
   const p5=pj(h,1,9,{no:'رصد-2026-0005',location:'سوق الجمعة',tender:T('ج ت ص/1402',10,[fdoc('كراسة الشروط.pdf','pdf'),fdoc('مخطط الموقع.pdf','pdf')])});
   p5.reviews.push(rv('tender',p5.createdAt,{referredAt:t-7*DAY,depNotes:{pay:{text:'لم يتضمن جدول الدفعات المقترح نسبة ضمان حسن التنفيذ المحتجزة، ويُوصى بإضافة بند ضمان بنسبة 5% من قيمة كل مستخلص.',at:t-3*DAY}}}));
   D.projects=[p1,p2,p3,p4,p5];
-  seedAdmin(t,p3,p5);
+  seedAdmin(t,p3,p5);seedMemos(t);
 }
-function load(){try{D=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){D=null;}if(!D||D.v!==5){seed();save();}}
+function load(){try{D=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){D=null;}if(!D||D.v!==6){seed();save();}}
 
 /* ---------------- الحالة والمدة ---------------- */
 const last=p=>p.reviews[p.reviews.length-1];
@@ -108,7 +108,7 @@ function checkDeadlines(){let ch=false;D.projects.forEach(p=>{if(tenderRv(p).ref
   if(t.el>LIMIT&&!p.al.x){p.al.x=1;ch=true;notify(['gm','fahs','amina'],'انتهت المهلة القانونية — '+p.no,names(p).p+' · انقضت ثلاثون يوماً من تاريخ كتاب العطاء دون تهميش وإحالة','remind',p.id);
     p.log.push({at:now(),by:'system',text:'انتهت المهلة القانونية (30 يوماً من تاريخ كتاب العطاء) دون تهميش وإحالة'});}});if(ch)save();}
 const unread=()=>D.notifs.filter(n=>n.to===ME.u&&!n.read).length;
-const visible=p=>!['fahs','mem'].includes(ME.role)||p.reviews.some(r=>r.referred.includes('fahs'));
+const visible=p=>!['fahs','mem'].includes(ME.role)||p.createdBy===ME.u||p.reviews.some(r=>r.referred.includes('fahs'));
 function needsAction(p){const r=last(p);if(!r)return false;
   if(ME.role==='gm')return r.status==='gm'||(r.status==='rejected'&&!r.addressed);
   if(ME.role==='fahs')return r.status==='study'&&r.referred.includes('fahs');
@@ -183,10 +183,12 @@ function confirmLogout(){const w=modal('تسجيل الخروج','<div style="fo
 /* ---------------- الهيكل ---------------- */
 function NAV(){const r=ME.role,L=[{id:'dash',ic:'home',t:r==='gm'?'لوحة التحكم':'الرئيسية'},{id:'projects',ic:'inbox',t:'ملفات المشروعات',b:1}];
   if(r==='sec')L.push({id:'new',ic:'plus',t:'فتح ملف مشروع'},{id:'config',ic:'gear',t:'التكوين'});
+  if(r==='mem'){L.push({id:'memos',ic:'pen',t:'محاضر الاجتماعات',b:4});if(canOpen())L.push({id:'new',ic:'plus',t:'فتح ملف عطاء'});}
+  if(r==='gm'||r==='fahs')L.push({id:'memos',ic:'pen',t:'مذكرات الأعضاء',b:4});if(r==='fahs')L.push({id:'members',ic:'users',t:'أعضاء الإدارة'});
   L.push({id:'daily',ic:'calendar',t:r==='mem'?'أعمالي اليومية':'الأعمال اليومية',b:2,sec:1},{id:'leaves',ic:'leave',t:r==='mem'?'إجازاتي':'الإجازات',b:3},{id:'announce',ic:'msg',t:'الإعلانات'},{id:'summary',ic:'chart',t:'الملخص السنوي'});return L;}
 const TITLES={dash:['الرئيسية',''],projects:['ملفات المشروعات','العطاءات والعقود الواردة من الوزارات والجهات'],new:['فتح ملف مشروع','قيد العطاء، وإرفاق العقد عند توفره'],config:['التكوين','الوزارات › الجهات › المشروعات'],
-  daily:['الأعمال اليومية','التقارير اليومية للأعضاء والمهندسين، ومنها الزيارات الميدانية للمشروعات'],leaves:['الإجازات','طلبات الإجازة وتسلسل اعتمادها'],announce:['الإعلانات','قيد الإعداد'],summary:['الملخص السنوي','قيد الإعداد']};
-function badge(n){return n.b===1?D.projects.filter(p=>visible(p)&&needsAction(p)).length:n.b===2?dailyAction().length:n.b===3?leaveAction().length:0;}
+  daily:['الأعمال اليومية','التقارير اليومية للأعضاء والمهندسين، ومنها الزيارات الميدانية للمشروعات'],leaves:['الإجازات','طلبات الإجازة وتسلسل اعتمادها'],announce:['الإعلانات','قيد الإعداد'],memos:['محاضر الاجتماعات والمذكرات','مذكرات الأعضاء إلى المدير العام قبل فتح العطاء'],memo:['محضر اجتماع','يُحفظ تلقائياً أثناء الكتابة'],members:['أعضاء الإدارة','صلاحيات الأعضاء والمهندسين'],summary:['الملخص السنوي','قيد الإعداد']};
+function badge(n){return n.b===1?D.projects.filter(p=>visible(p)&&needsAction(p)).length:n.b===2?dailyAction().length:n.b===3?leaveAction().length:n.b===4?memoUnread():0;}
 function renderShell(){const u=ME;
   $('#app').innerHTML=`<div class="shell">
     <aside class="side" id="side">
@@ -234,7 +236,7 @@ function openBell(){if($('#npop')){closePop();return;}closePop();
     <div class="nt"><b>${esc(n.title)}</b>${n.body?`<small>${esc(n.body)}</small>`:''}<em>${timeAgo(n.at)}</em></div></div>`).join(''):`<div class="empty" style="padding:30px"><div class="e">${I('bellx',30)}</div>لا توجد إشعارات</div>`}</div>`;
   document.body.appendChild(p);
   $('#nall',p).onclick=()=>{L.forEach(n=>n.read=true);save();$$('.ni',p).forEach(x=>x.classList.remove('unread'));renderNav();};
-  $$('[data-ni]',p).forEach(el=>el.onclick=()=>{const n=L.find(x=>x.id===el.dataset.ni);n.read=true;save();closePop();renderNav();if(n.pid)openProject(n.pid);else if(n.lv)openLeave(n.lv);else if(n.dr)go('daily');});}
+  $$('[data-ni]',p).forEach(el=>el.onclick=()=>{const n=L.find(x=>x.id===el.dataset.ni);n.read=true;save();closePop();renderNav();if(n.pid)openProject(n.pid);else if(n.lv)openLeave(n.lv);else if(n.memo)openMemo(n.memo);else if(n.dr)go('daily');});}
 function openMe(){if($('#mpop')){closePop();return;}closePop();const u=ME,p=document.createElement('div');p.className='hpop mpop';p.id='mpop';
   p.innerHTML=`<div class="mp-u">${av(u,44)}<div><b>${esc(u.name)}</b><small>${ROLE[u.role]}</small></div></div>
     <button data-mp="theme">${I('moon',18)} الوضع الليلي / النهاري</button><button data-mp="out" class="out">${I('logout',18)} تسجيل الخروج</button>`;
@@ -250,7 +252,7 @@ function stepsOf(p){const r0=p.reviews[0]||{},cr=p.reviews.find(r=>r.kind==='con
   return `<div class="steps">${s.map(([t,d],i)=>`<div class="step ${d<0?'no':d?'done':''}"><div class="c">${d<0?'✕':d?'✓':i+1}</div>${t}</div>`).join('')}</div>`;}
 function pRow(p,i){const n=names(p),t=timer(p),r=last(p),st=RST[r.status],sg=stage(p);
   return `<div class="req-row" style="animation-delay:${i*35}ms" data-p="${p.id}"><div class="req-ic">${I('briefcase')}</div>
-    <div style="min-width:0"><b>${esc(n.p)}</b> <span class="chip ${sg[1]}">${sg[0]}</span> <span class="chip ${t.ch}">${t.label}</span>${entryDelay(p)?` <span class="chip ch-warn">قُيِّد متأخراً ${dys(entryDelay(p))}</span>`:''}
+    <div style="min-width:0"><b>${esc(n.p)}</b> <span class="chip ${sg[1]}">${sg[0]}</span> <span class="chip ${t.ch}">${t.label}</span>${p.source==='member'?` <span class="chip ch-info">فتحه عضو: ${esc(userBy(p.createdBy).name)}</span>`:''}${entryDelay(p)?` <span class="chip ch-warn">قُيِّد متأخراً ${dys(entryDelay(p))}</span>`:''}
       <div class="muted" style="font-size:13px">${esc(n.m)} › ${esc(n.e)}${p.contract?' · قيمة العقد '+money(p.contract.value):' · لم يُرفق العقد بعد'}</div>${stepsOf(p)}</div>
     <div style="text-align:left"><span class="chip ${st[1]}">${st[0]}</span>${needsAction(p)?'<div class="chip ch-gold mt">'+I('bell',14)+' بحاجة إلى إجرائك</div>':''}<div class="muted" style="font-size:11px;margin-top:6px">${esc(p.no)} · ${dmy(p.createdAt)}</div></div></div>`;}
 const unref=p=>!tenderRv(p).referredAt;
@@ -299,7 +301,7 @@ const contractOf=v=>({number:v.number.trim(),value:Number(String(v.value).replac
 
 /* ---------- فتح ملف مشروع ---------- */
 let F=null;
-PAGES.new=()=>{if(ME.role!=='sec'){$('#page').innerHTML=emptyB('key','هذه الصفحة مخصّصة للأمينة الإدارية');return;}
+PAGES.new=()=>{if(!canOpen()){$('#page').innerHTML=emptyB('key','لا تملك صلاحية فتح ملف العطاء');return;}
   if(!F)F={m:D.ministries[0]?.id||'',e:'',p:'',t:{refDate:isoD(now()),docs:[]},c:{refDate:isoD(now()),docs:[]},withC:false};
   const m=D.ministries.find(x=>x.id===F.m),ents=m?m.entities:[];if(!ents.find(x=>x.id===F.e))F.e=ents[0]?.id||'';
   const e=ents.find(x=>x.id===F.e),projs=e?e.projects:[];if(F.p!=='__new'&&!projs.find(x=>x.id===F.p))F.p=projs[0]?.id||'__new';
@@ -361,7 +363,8 @@ function saveProject(){
   const p={id:uid(),no:'رصد-'+new Date(t).getFullYear()+'-'+String(D.seq).padStart(4,'0'),ministryId:F.m,entityId:F.e,projectId:pid,createdAt:t,createdBy:ME.u,
     owner:(F.owner||ent.name).trim(),location:(F.location||'').trim(),notes:'',tender:{ref:F.t.ref.trim(),refDate:F.t.refDate,subject:(F.t.subject||'').trim(),notes:(F.t.notes||'').trim(),docs:F.t.docs},
     contract:F.withC?contractOf(F.c):null,reviews:[{id:uid(),kind:F.withC?'both':'tender',submittedAt:t,status:'gm',annotation:'',referred:[],depNotes:{},decision:null,addressed:false}],payments:[],messages:[],log:[],a25:false,aExp:false};
-  D.projects.push(p);logp(p,F.withC?'فُتح ملف المشروع وقُيِّد العطاء والعقد، وأُحيلا إلى المدير العام':'فُتح ملف المشروع وقُيِّد العطاء، وأُحيل إلى المدير العام');
+  if(ME.role==='mem')p.source='member';const mm=F.memoId&&D.memos.find(x=>x.id===F.memoId);if(mm){mm.pid=p.id;p.memoId=mm.id;}
+  D.projects.push(p);if(ME.role==='mem')logp(p,'فتح العضو ملف العطاء بموجب الصلاحية الممنوحة له'+(mm?'، وأُرفق به محضر الاجتماع رقم م/'+p2(mm.no):''));logp(p,F.withC?'فُتح ملف المشروع وقُيِّد العطاء والعقد، وأُحيلا إلى المدير العام':'فُتح ملف المشروع وقُيِّد العطاء، وأُحيل إلى المدير العام');
   const dl=entryDelay(p),tm=timer(p);notify('gm','ورود '+KIND[F.withC?'both':'tender']+' للتهميش — متبقٍّ '+dys(Math.max(0,tm.left))+' من المهلة',names(p).p+' · '+p.no,'new',p.id);
   if(dl){logp(p,'ثبت قيد الملف بعد '+dys(dl)+' من تاريخ كتاب العطاء');notify('gm','قيد متأخر — '+p.no,'قُيِّد الملف بعد '+dys(dl)+' من تاريخ الكتاب، وتُحتسب المدة من تاريخ الكتاب','remind',p.id);}
   if(!save()){D.projects.pop();return;}F=null;toast('تم الحفظ والإحالة إلى المدير العام');go('projects');openProject(p.id);}
@@ -419,7 +422,8 @@ function reviewBlock(p,r){
       <div style="font-size:14px" class="${dn?'':'muted'}">${dn?esc(dn.text):'لا يوجد حساب لهذه الإدارة في النسخة التجريبية.'}</div></div>`;}).join('');
   if(r.status==='rejected')h+=`<div class="mt">${r.addressed?`<span class="chip ch-ok">${I('check',14)} خوطبت الجهة بأسباب الرفض</span>`:'<span class="chip ch-warn">بانتظار مخاطبة المدير العام للجهة بأسباب الرفض</span>'}</div>`;
   return `<div class="card">${h}</div>`;}
-function pmStages(p){let h='';
+function pmStages(p){let h='';const mm=p.memoId&&D.memos.find(x=>x.id===p.memoId);
+  if(mm)h+=`<div class="card" style="margin-bottom:16px;border-color:var(--gold)"><h3>${I('pen',18)} محضر الاجتماع السابق لفتح العطاء<span class="r">م/${p2(mm.no)} · ${dmy(mm.sentAt)}</span></h3><div class="muted" style="font-size:13px;margin-bottom:10px">أعدّه ${esc(userBy(mm.by).name)} · ${mm.chat.length} رسالة مع المدير العام</div><button class="btn btn-g btn-s" data-openmemo="${mm.id}">${I('eye',15)} عرض المذكرة والمحادثة</button></div>`;
   p.reviews.forEach((r,i)=>{h+=`<div class="stg"><div class="stg-h"><span class="stg-n">${i+1}</span><b>المرحلة ${i===0?'الأولى':'الثانية'}: ${KIND[r.kind]}</b><span class="chip ${RST[r.status][1]}">${RST[r.status][0]}</span><span class="muted" style="font-size:12px">قُيِّدت ${dmy(r.submittedAt)}</span></div>
     ${r.kind!=='contract'?tenderCard(p):''}${r.kind!=='tender'?`<div class="mt">${contractCard(p)}</div>`:''}<div class="mt">${reviewBlock(p,r)}</div></div>`;});
   if(!p.contract){const ok=p.reviews[0].status==='approved';
@@ -450,7 +454,7 @@ function pmFoot(p){const r=last(p);
   if(CT==='pay'&&contractApproved(p)&&ME.role==='sec')return `<button class="btn btn-p" data-a="addpay">${I('plus',16)} قيد مستخلص</button>`;
   return '';}
 function refreshAll(w){renderPM(w);go(PAGE,true);}
-function bindPM(w,p){const r=last(p);
+function bindPM(w,p){const r=last(p);$$('[data-openmemo]',w).forEach(b=>b.onclick=()=>openMemo(b.dataset.openmemo));
   $$('[data-a]',w).forEach(b=>b.onclick=()=>{const a=b.dataset.a;
     if(a==='refer'){const txt=$('#annot',w).value.trim();if(!txt)return toast('يتعيّن إدخال نص الهامش',1);
       const deps=['fahs',...$$('.depk:checked',w).map(x=>x.value).filter(x=>x!=='fahs')];r.annotation=txt;r.referred=deps;r.status='study';r.referredAt=now();
@@ -489,7 +493,7 @@ function bindPM(w,p){const r=last(p);
   const cs=$('#chatS',w);if(cs){const send=()=>{const t=$('#chatT',w).value.trim();if(!t)return;p.messages.push({by:ME.u,text:t,at:now()});logp(p,'مراسلة على الملف');
     notify(Object.values(USERS).map(u=>u.u).filter(u=>u!==ME.u&&(u!=='fahs'||visibleTo('fahs',p))),'مراسلة جديدة — '+p.no,ME.name+': '+t.slice(0,60),'msg',p.id);save();renderPM(w);renderNav();};
     cs.onclick=send;$('#chatT',w).onkeydown=e=>{if(e.key==='Enter')send();};}}
-const visibleTo=(u,p)=>u!=='fahs'||p.reviews.some(r=>r.referred.includes('fahs'));
+const visibleTo=(u,p)=>!['fahs','mem'].includes(USERS[u].role)||p.createdBy===u||p.reviews.some(r=>r.referred.includes('fahs'));
 
 
 /* =========================================================
@@ -649,6 +653,123 @@ function openLeave(id){const x=D.leaves.find(y=>y.id===id);if(!x)return;const u=
     save();closeModal(w);toast('تم: '+step[0]);go(PAGE,true);};
   $('#lvX',w).onclick=()=>{const n=$('#lvN',w).value.trim();if(!n)return toast('يتعيّن بيان سبب الرفض',1);x.rejStage=x.status;
     x.trail.push({by:ME.u,at:now(),act:'رفض الطلب',note:n});x.status='rejected';notifyX(x.by,'رُفض طلب '+LVT[x.type],n,'decision',{lv:x.id});save();closeModal(w);toast('تم رفض الطلب');go(PAGE,true);};}
+
+/* =========================================================
+   محاضر الاجتماعات والمذكرات (A4) والمحادثة مع المدير العام
+   ========================================================= */
+const ORD=['أولاً','ثانياً','ثالثاً','رابعاً','خامساً','سادساً','سابعاً','ثامناً','تاسعاً','عاشراً','حادي عشر','ثاني عشر','ثالث عشر','رابع عشر','خامس عشر','سادس عشر','سابع عشر','ثامن عشر','تاسع عشر','عشرون'];
+const canOpen=()=>ME.role==='sec'||(ME.role==='mem'&&!!(D.perms&&D.perms[ME.u]&&D.perms[ME.u].open));
+const memoUnread=()=>ME.role==='gm'?D.memos.filter(m=>m.status==='sent'&&!m.seenGm).length:ME.role==='mem'?D.memos.filter(m=>m.by===ME.u&&m.chat.some(c=>c.by!==ME.u&&c.at>(m.seenBy||0))).length:0;
+function seedMemos(t){D.perms={khaled:{open:true}};
+  D.memos=[{id:uid(),no:1,by:'khaled',subject:'عطاء توريد وتركيب منظومة الطاقة الشمسية — مستشفى الخضراء',date:isoD(t-1*DAY),place:'مقر جهاز تنفيذ مشروعات الصحة',attendees:'مندوب الجهة المالكة، ولجنة فتح المظاريف، وممثلو الشركات المتقدمة',
+    body:'انعقد الاجتماع بحضور ثلاث شركات متقدمة، وتبيّن أن إحداها لم تُرفق شهادة السداد الضريبي.\nلوحظ أن كراسة الشروط لم تحدد مدة الضمان للألواح الشمسية، ويُقترح ألا تقل عن عشر سنوات.\nقيمة العرض الأدنى تقل عن التقدير المبدئي بنسبة 18%، مما يستوجب التحقق من جدية العرض.\nيُوصى بفتح ملف العطاء في المنظومة وإحالته لإدارة فحص العقود للدراسة.',
+    status:'sent',at:t-1*DAY,sentAt:t-1*DAY+3600e3,seenGm:true,seenBy:0,pid:null,
+    chat:[{by:'gm',text:'اطلعت على المذكرة. يُفتح ملف العطاء ويُرفق محضر لجنة فتح المظاريف، مع إبراز ملاحظة الضمان.',at:t-20*3600e3}]}];
+  D.memoSeq=1;}
+
+/* ---------- عرض المذكرة على صفحات A4 ---------- */
+function memoBlocks(m){const u=userBy(m.by),lines=String(m.body||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const head=[`<div class="a4-date">التاريخ: ${dLong(fromIso(m.date||isoD(now())))}م${m.no?`<br>الرقم: م/${new Date(fromIso(m.date||isoD(now()))).getFullYear()}/${p2(m.no)}`:''}</div>`,
+    `<div class="a4-to"><span>السيد/ المدير العام</span><span>المحترم</span></div>`,`<div class="a4-p">تحية طيبة، وبعد،</div>`,
+    `<div class="a4-subj"><b>الموضوع:</b> محضر اجتماع بشأن ${esc(m.subject||'…')}</div>`,
+    `<div class="a4-p">بالإشارة إلى الموضوع أعلاه، أُحيطكم علماً بأنه قد انعقد اجتماع بتاريخ ${dLong(fromIso(m.date||isoD(now())))}م${m.place?`، بمقر ${esc(m.place)}`:''}${m.attendees?`، بحضور ${esc(m.attendees)}`:''}، وقد أسفر عن الملاحظات الآتية:</div>`];
+  const items=lines.map((l,i)=>`<div class="a4-item"><b>${ORD[i]||(i+1)+'.'}:</b> ${esc(l)}</div>`);
+  const tail=[`<div class="a4-p a4-close">وتفضلوا بقبول فائق الاحترام والتقدير،</div>`,
+    `<div class="a4-sign"><div>${esc(ROLE[u.role]||'')}</div><b>${esc(u.name)}</b><div class="a4-sigl">التوقيع: ............................</div></div>`];
+  return [...head,...(items.length?items:['<div class="a4-p" style="color:#999">— لم تُدوَّن ملاحظات بعد —</div>']),...tail];}
+function paginate(blocks){const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;visibility:hidden';document.body.appendChild(host);
+  const pages=[];let body;const np=()=>{const pg=document.createElement('div');pg.className='a4';pg.innerHTML='<div class="a4-body"></div><div class="a4-foot"></div>';host.appendChild(pg);body=pg.firstChild;pages.push(pg);};np();
+  const fits=()=>body.scrollHeight<=body.clientHeight+1;
+  for(const html of blocks){const t=document.createElement('div');t.innerHTML=html;const el=t.firstChild;body.appendChild(el);if(fits())continue;
+    if(el.classList.contains('a4-item')||el.classList.contains('a4-p')){/* تقسيم الفقرة الطويلة بين صفحتين */
+      const full=el.innerHTML,words=full.split(' ');el.innerHTML='';let lo=0,hi=words.length;
+      while(lo<hi){const mid=Math.ceil((lo+hi)/2);el.innerHTML=words.slice(0,mid).join(' ');if(fits())lo=mid;else hi=mid-1;}
+      if(lo<3){el.remove();np();body.appendChild(el);el.innerHTML=full;if(!fits()){/* فقرة أطول من صفحة */el.innerHTML=full;}continue;}
+      el.innerHTML=words.slice(0,lo).join(' ');np();const rest=el.cloneNode(false);rest.classList.add('a4-cont');rest.innerHTML=words.slice(lo).join(' ');body.appendChild(rest);}
+    else{el.remove();np();body.appendChild(el);}}
+  pages.forEach((p,i)=>p.lastChild.textContent=pages.length>1?`صفحة ${i+1} من ${pages.length}`:'');
+  const out=pages.map(p=>p.outerHTML);host.remove();return out;}
+function memoPagesHtml(m){const pg=paginate(memoBlocks(m));return {n:pg.length,html:`<div class="a4wrap">${pg.join('')}</div>`};}
+function fitA4(root){$$('.a4wrap',root).forEach(w=>{const z=Math.min(1,(w.clientWidth-4)/794);w.style.setProperty('--z',z);});}
+function printMemo(m){const {html}=memoPagesHtml(m);let f=$('#printArea');if(!f){f=document.createElement('div');f.id='printArea';document.body.appendChild(f);}
+  f.innerHTML=html;document.body.classList.add('printing');setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove('printing');f.innerHTML='';},500);},300);}
+
+/* ---------- قائمة المحاضر ---------- */
+let MEMO_ID=null;
+const MST={draft:['مسودة','ch-n'],sent:['أُرسلت إلى المدير العام','ch-info']};
+function memoRow(m,i=0){const u=userBy(m.by),st=m.pid?['فُتح ملف العطاء','ch-ok']:MST[m.status],unr=(ME.role==='gm'&&m.status==='sent'&&!m.seenGm)||(ME.role==='mem'&&m.chat.some(c=>c.by!==ME.u&&c.at>(m.seenBy||0)));
+  return `<div class="req-row" style="animation-delay:${i*35}ms" data-memo="${m.id}"><div class="req-ic">${I('pen')}</div>
+    <div style="min-width:0"><b>${esc(m.subject||'محضر بلا عنوان')}</b>${unr?' <span class="chip ch-gold">جديد</span>':''}<div class="muted" style="font-size:13px">${ME.role!=='mem'?esc(u.name)+' · ':''}اجتماع ${dmy(fromIso(m.date))}${m.place?' · '+esc(m.place):''} · ${m.chat.length} رسالة</div></div>
+    <div style="text-align:left"><span class="chip ${st[1]}">${st[0]}</span><div class="muted" style="font-size:11px;margin-top:6px">${m.no?'م/'+p2(m.no):'—'} · ${dmy(m.at)}</div></div></div>`;}
+PAGES.memos=()=>{let L=ME.role==='mem'?D.memos.filter(m=>m.by===ME.u):ME.role==='fahs'?D.memos.filter(m=>m.status==='sent'&&userBy(m.by).mgr===ME.u):D.memos.filter(m=>m.status==='sent');L=L.slice().sort((a,b)=>(b.sentAt||b.at)-(a.sentAt||a.at));
+  $('#page').innerHTML=`${ME.role==='mem'?`<div class="card" style="background:var(--navy);color:#fff;border:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px"><div style="font-size:18px;font-weight:800">محضر اجتماع جديد</div><div style="opacity:.75;font-size:13px;margin-top:4px;line-height:1.7">دوّن ملاحظاتك أثناء الاجتماع، وتُحفظ تلقائياً، ثم تُصاغ في مذكرة رسمية على ورق A4 تُرسل إلى المدير العام قبل فتح العطاء.</div></div>
+      <button class="btn btn-gold" id="mNew">${I('pen',17)} بدء محضر</button></div>`:''}
+    <div class="card ${ME.role==='mem'?'mt':''}" style="padding:6px">${L.length?L.map(memoRow).join(''):emptyB('pen',ME.role==='mem'?'لم تُدوَّن محاضر بعد':'لا توجد مذكرات واردة')}</div>`;
+  const nb=$('#mNew');if(nb)nb.onclick=()=>{D.memoSeq=(D.memoSeq||0);const m={id:uid(),no:0,by:ME.u,subject:'',date:isoD(now()),place:'',attendees:'',body:'',status:'draft',at:now(),chat:[],pid:null};D.memos.push(m);save();MEMO_ID=m.id;go('memo');};
+  $$('[data-memo]').forEach(el=>el.onclick=()=>{const m=D.memos.find(x=>x.id===el.dataset.memo);if(m.status==='draft'&&m.by===ME.u){MEMO_ID=m.id;go('memo');}else openMemo(m.id);});};
+
+/* ---------- محرر المحضر (أثناء الاجتماع) ---------- */
+let _ast=null;
+PAGES.memo=()=>{const m=D.memos.find(x=>x.id===MEMO_ID);if(!m||m.by!==ME.u||m.status!=='draft'){go('memos');return;}
+  $('#page').innerHTML=`<div class="grid memo-grid">
+    <div class="card"><h3>${I('pen',18)} محضر الاجتماع<span class="r" id="asv">${I('check',14)} محفوظ</span></h3>
+      <div class="field"><label>موضوع العطاء محل الاجتماع ${R}</label><input class="inp" data-m="subject" value="${esc(m.subject)}" placeholder="مثال: عطاء صيانة مستشفى الجلاء"></div>
+      <div class="f2"><div class="field"><label>تاريخ الاجتماع ${R}</label><input class="inp" type="date" data-m="date" value="${esc(m.date)}"></div>
+        <div class="field"><label>مكان الاجتماع</label><input class="inp" data-m="place" value="${esc(m.place)}"></div></div>
+      <div class="field"><label>الحاضرون</label><input class="inp" data-m="attendees" value="${esc(m.attendees)}" placeholder="مثال: مندوب الجهة، ولجنة فتح المظاريف"></div>
+      <div class="field" style="margin:0"><label>الملاحظات — كل ملاحظة في سطر مستقل ${R}</label>
+        <textarea class="inp memo-box" data-m="body" rows="12" placeholder="اكتب ملاحظاتك هنا أثناء الاجتماع…&#10;كل سطر يُصاغ بنداً مستقلاً في المذكرة (أولاً، ثانياً، …)">${esc(m.body)}</textarea>
+        <div class="muted" style="font-size:12px;margin-top:6px" id="mCount"></div></div></div>
+    <div class="memo-side">
+      <div class="card"><h3>${I('file',18)} معاينة المذكرة<span class="r" id="mPg"></span></h3><div id="mPrev"></div></div>
+      <div class="memo-acts"><button class="btn btn-g" id="mDel">${I('trash',16)} حذف المسودة</button><button class="btn btn-g" id="mPrint">${I('print',16)} طباعة / PDF</button><button class="btn btn-p" id="mSend">${I('send',16)} إرسال إلى المدير العام</button></div>
+    </div></div>`;
+  const prev=()=>{const {n,html}=memoPagesHtml(m);$('#mPrev').innerHTML=html;$('#mPg').textContent=n===1?'صفحة واحدة':n===2?'صفحتان':n+' صفحات';fitA4($('#mPrev'));
+    const k=String(m.body).split('\n').filter(s=>s.trim()).length;$('#mCount').textContent=k?('عدد البنود: '+k):'';};
+  prev();
+  $('#page').oninput=e=>{const k=e.target.dataset.m;if(!k)return;m[k]=e.target.value;$('#asv').innerHTML='جارٍ الحفظ…';clearTimeout(_ast);
+    _ast=setTimeout(()=>{m.at=now();save();const d=new Date();$('#asv')&&($('#asv').innerHTML=`${I('check',14)} حُفظ تلقائياً ${p2(d.getHours())}:${p2(d.getMinutes())}`);prev();},600);};
+  $('#mPrint').onclick=()=>printMemo(m);
+  $('#mDel').onclick=()=>{const w=modal('حذف المسودة','<div>سيُحذف المحضر نهائياً. هل تودّ المتابعة؟</div>',`<button class="btn btn-g" data-x>إلغاء</button><button class="btn btn-bad" id="dz">حذف</button>`,'sm');
+    $('#dz',w).onclick=()=>{D.memos=D.memos.filter(x=>x.id!==m.id);save();closeModal(w);toast('حُذفت المسودة');go('memos');};};
+  $('#mSend').onclick=()=>{if(!m.subject.trim())return toast('يتعيّن إدخال موضوع العطاء',1);if(!String(m.body).trim())return toast('يتعيّن تدوين ملاحظة واحدة على الأقل',1);
+    const {n}=memoPagesHtml(m);const w=modal('إرسال المذكرة',`<div style="line-height:1.9">ستُرسل المذكرة (${n===1?'صفحة واحدة':n===2?'صفحتان':n+' صفحات'}) إلى <b>المدير العام</b>، وتُفتح محادثة بشأنها.<br><span class="muted" style="font-size:13px">لا يجوز تعديل المذكرة بعد إرسالها.</span></div>`,`<button class="btn btn-g" data-x>إلغاء</button><button class="btn btn-p" id="sk">${I('send',16)} إرسال</button>`,'sm');
+    $('#sk',w).onclick=()=>{D.memoSeq=(D.memoSeq||0)+1;m.no=D.memoSeq;m.status='sent';m.sentAt=now();m.seenGm=false;m.seenBy=now();
+      notifyX('gm','مذكرة محضر اجتماع من '+ME.name,m.subject,'new',{memo:m.id});if(ME.mgr)notifyX(ME.mgr,'مذكرة محضر اجتماع من '+ME.name,m.subject,'new',{memo:m.id});
+      save();closeModal(w);toast('أُرسلت المذكرة إلى المدير العام');go('memos');openMemo(m.id);};};};
+
+/* ---------- عرض المذكرة والمحادثة ---------- */
+function openMemo(id){const m=D.memos.find(x=>x.id===id);if(!m)return;
+  if(ME.role==='gm'&&!m.seenGm){m.seenGm=true;save();renderNav();}if(ME.u===m.by){m.seenBy=now();save();renderNav();}
+  const w=modal(`${I('pen',18)} ${esc(m.subject)}`,'','','cmodal');w.dataset.mid=id;renderMemoM(w);}
+function renderMemoM(w){const m=D.memos.find(x=>x.id===w.dataset.mid),u=userBy(m.by),{n,html}=memoPagesHtml(m),st=m.pid?['فُتح ملف العطاء','ch-ok']:MST[m.status];
+  const canChat=ME.role==='gm'||ME.u===m.by;
+  $('.mb2',w).innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><span class="chip ${st[1]}">${st[0]}</span><span class="chip ch-n">م/${p2(m.no)}</span><span class="muted" style="font-size:13px">${esc(u.name)} · أُرسلت ${dmy(m.sentAt)} · ${n===1?'صفحة واحدة':n===2?'صفحتان':n+' صفحات'}</span>${m.pid?` <a href="#" data-openp2="${m.pid}" style="font-size:13px">عرض ملف العطاء</a>`:''}</div>
+    ${html}
+    <div class="card mt"><h3>${I('msg',18)} المحادثة مع ${ME.role==='gm'?esc(u.name):'المدير العام'}<span class="r">${m.chat.length}</span></h3>
+      <div class="msgs">${m.chat.map(c=>`<div class="bub ${c.by===ME.u?'me':''}"><b>${esc(userBy(c.by).name)}:</b> ${esc(c.text)}<em>${timeAgo(c.at)}</em></div>`).join('')||'<div class="muted">لم تُتبادل رسائل بعد</div>'}</div>
+      ${canChat?`<div style="display:flex;gap:8px;margin-top:12px"><input class="inp" id="mcT" placeholder="${ME.role==='gm'?'التوجيه أو الرد…':'اكتب رسالة…'}"><button class="btn btn-p" id="mcS" aria-label="إرسال">${I('send',16)}</button></div>`:''}</div>`;
+  fitA4(w);
+  const foot=[`<button class="btn btn-g" id="mpP">${I('print',16)} طباعة / PDF</button>`];
+  if(ME.u===m.by&&!m.pid&&canOpen())foot.push(`<button class="btn btn-p" id="mpO">${I('plus',16)} فتح ملف العطاء من هذا المحضر</button>`);
+  let mf=$('.mf',w);if(!mf){mf=document.createElement('div');mf.className='mf';$('.modal',w).appendChild(mf);}mf.innerHTML=foot.join('');
+  $('#mpP',w).onclick=()=>printMemo(m);
+  const o=$('#mpO',w);if(o)o.onclick=()=>{closeModal(w);F=null;go('new');F.memoId=m.id;F.t.subject=m.subject;F.p='__new';F.pname=m.subject.replace(/^عطاء\s+/,'');go('new',true);toast('يُستكمل ملف العطاء، وسيُربط به المحضر والمحادثة');};
+  const lk=$('[data-openp2]',w);if(lk)lk.onclick=e=>{e.preventDefault();openProject(lk.dataset.openp2);};
+  const s=$('#mcS',w);if(s){const send=()=>{const t=$('#mcT',w).value.trim();if(!t)return;m.chat.push({by:ME.u,text:t,at:now()});if(ME.u===m.by)m.seenBy=now();
+    notifyX(ME.role==='gm'?m.by:'gm',(ME.role==='gm'?'رد المدير العام على مذكرتك':'رسالة جديدة بشأن مذكرة')+' — '+m.subject,t.slice(0,70),'msg',{memo:m.id});save();renderMemoM(w);renderNav();};
+    s.onclick=send;$('#mcT',w).onkeydown=e=>{if(e.key==='Enter')send();};}}
+window.addEventListener('resize',()=>fitA4(document));
+
+/* ---------- صلاحيات أعضاء الإدارة (لمدير الإدارة) ---------- */
+PAGES.members=()=>{const L=Object.values(USERS).filter(u=>u.mgr===ME.u);D.perms=D.perms||{};
+  $('#page').innerHTML=`<div class="card" style="padding:6px">${L.map((u,i)=>{const on=!!(D.perms[u.u]&&D.perms[u.u].open);return `<div class="req-row" style="animation-delay:${i*35}ms;cursor:default">${av(u,44)}
+    <div><b>${esc(u.name)}</b><div class="muted" style="font-size:13px">${ROLE[u.role]} · التقارير اليومية: ${D.daily.filter(x=>x.by===u.u).length} · المحاضر المرسلة: ${D.memos.filter(m=>m.by===u.u&&m.status==='sent').length}</div></div>
+    <label class="chk" style="margin:0"><input type="checkbox" data-perm="${u.u}" ${on?'checked':''}><span><b>صلاحية فتح العطاء</b></span></label></div>`;}).join('')||emptyB('users','لا يوجد أعضاء تابعون لإدارتكم')}</div>
+    <div class="muted" style="font-size:13px;margin-top:10px">العضو المخوَّل يفتح ملف العطاء بنفسه، ويُحال إلى المدير العام وفق التسلسل ذاته، ويُحتسب على الملف ما يُحتسب على قيد الأمينة الإدارية.</div>`;
+  $$('[data-perm]').forEach(c=>c.onchange=()=>{D.perms[c.dataset.perm]={open:c.checked};save();toast(c.checked?'مُنحت صلاحية فتح العطاء':'سُحبت صلاحية فتح العطاء');
+    notifyX(c.dataset.perm,c.checked?'مُنحت صلاحية فتح العطاء':'سُحبت صلاحية فتح العطاء','بقرار من '+ME.name,'refer',{});});};
 /* ---------------- التشغيل ---------------- */
 try{const th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}
 window.addEventListener('storage',ev=>{if(ev.key===KEY&&ME){load();go(PAGE,true);}});
