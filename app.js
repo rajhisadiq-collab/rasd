@@ -121,12 +121,13 @@ function thumbOf(file){return new Promise(res=>{if(!file.type.startsWith('image/
 async function readFiles(list){const out=[];for(const f of list){out.push({id:uid(),name:f.name,type:f.type.startsWith('image/')?'img':'pdf',size:f.size,thumb:await thumbOf(f)});}return out;}
 const kb=n=>n?(n>1048576?(n/1048576).toFixed(1)+' م.ب':Math.ceil(n/1024)+' ك.ب'):'';
 function docsHtml(docs,rm){if(!docs||!docs.length)return '<div class="muted" style="font-size:13px">لا توجد مرفقات</div>';
-  const imgs=docs.filter(d=>d.thumb),rest=docs.filter(d=>!d.thumb);
-  return `${imgs.length?`<div class="dgrid">${imgs.map(d=>`<button type="button" class="dimg" data-view="${d.id}" title="${esc(d.name)}"><img src="${d.thumb}" alt="${esc(d.name)}">${rm?`<span class="drm" data-rm="${d.id}" aria-label="حذف">✕</span>`:''}</button>`).join('')}</div>`:''}
+  const imgs=docs.filter(d=>d.thumb||d.full),rest=docs.filter(d=>!d.thumb&&!d.full);
+  return `${imgs.length?`<div class="dgrid">${imgs.map(d=>`<button type="button" class="dimg ${d.scan?'scn':''}" data-view="${d.id}" ${d.full?`data-full="${d.full}"`:''} title="${esc(d.name)}"><img src="${d.thumb||d.full}" alt="${esc(d.name)}">${d.scan?'<em>ممسوح ضوئياً</em>':''}${rm?`<span class="drm" data-rm="${d.id}" aria-label="حذف">✕</span>`:''}</button>`).join('')}</div>`:''}
     ${rest.map(d=>`<div class="dfile">${I(d.type==='img'?'eye':'file',17)}<span>${esc(d.name)}</span><small class="muted">${kb(d.size)}</small>${rm?`<button type="button" class="drm2" data-rm="${d.id}" aria-label="حذف">✕</button>`:''}</div>`).join('')}`;}
-function dropZone(id,label){return `<label class="dz" for="${id}">${I('clip',22)}<b>${label}</b><small>ملفات PDF أو صور — يمكن اختيار أكثر من ملف</small><input type="file" id="${id}" multiple accept="application/pdf,image/*" hidden></label>`;}
+function dropZone(id,label){return `<div class="dzw"><label class="dz" for="${id}">${I('clip',22)}<b>${label}</b><small>ملفات PDF أو صور — يمكن اختيار أكثر من ملف</small><input type="file" id="${id}" multiple accept="application/pdf,image/*" hidden></label>
+  <button type="button" class="dz dzscan" data-scan="${id}">${CAM_ICO.replace('width="18" height="18"','width="24" height="24"')}<b>مسح ضوئي بالكاميرا</b><small>تصوير المستند بالهاتف بجودة السكانر</small></button></div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||e.target.closest('[data-rm]'))return;const img=b.querySelector('img');if(!img)return;
-  modal(esc(b.title),`<img src="${img.src}" alt="${esc(b.title)}" style="width:100%;border-radius:12px">`,'','sm');});
+  modal(esc(b.title),`<img src="${b.dataset.full||img.src}" alt="${esc(b.title)}" style="width:100%;border-radius:8px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12)">`,'',b.dataset.full?'':'sm');});
 /* ---------------- أدوات الواجهة ---------------- */
 function toast(msg,bad){const t=$('#toast');t.textContent=msg;t.className='toast on'+(bad?' bad':'');clearTimeout(toast._t);toast._t=setTimeout(()=>t.className='toast',2400);}
 function modal(title,body,foot='',cls=''){const w=document.createElement('div');w.className='modal-wrap';
@@ -347,6 +348,7 @@ function ncTimer(){const st=fromIso(F.t.refDate),el=Math.max(1,Math.floor((daySt
     <div class="muted" style="font-size:12.5px;line-height:1.8">تُحتسب المهلة من تاريخ كتاب العطاء: ${dLong(st)}<br>وتنتهي في: ${dLong(st+(LIMIT-1)*DAY)}<br>ولا يوقفها إلا تهميش المدير العام وإحالته.</div>
     ${dl?`<div class="chip ch-warn mt" style="white-space:normal">يُقيَّد الملف بعد ${dys(dl)} من تاريخ الكتاب، ويُثبت التأخير في القيد</div>`:''}`;}
 function bindDocs(inp,box,arr){const i=$('#'+inp);if(!i)return;
+  const sb=document.querySelector('[data-scan="'+inp+'"]');if(sb)sb.onclick=()=>openScanner(pages=>{arr.push(...pages);const bx=$('#'+box);if(bx)bx.innerHTML=docsHtml(arr,1);});
   i.onchange=async()=>{const n=await readFiles(i.files);arr.push(...n);i.value='';$('#'+box).innerHTML=docsHtml(arr,1);toast(n.length===1?'أُرفق ملف واحد':'أُرفق عدد ('+n.length+') من الملفات');};
   $('#'+box).onclick=e=>{const r=e.target.closest('[data-rm]');if(!r)return;e.stopPropagation();const k=arr.findIndex(d=>d.id===r.dataset.rm);if(k>=0)arr.splice(k,1);$('#'+box).innerHTML=docsHtml(arr,1);};}
 document.addEventListener('input',e=>{if(!F||PAGE!=='new')return;const d=e.target.dataset||{};
@@ -1012,6 +1014,145 @@ function bindQuery(res){const qi=$('#qIn');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='استعلام-رصد-'+isoD(now())+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);toast('صُدِّرت '+res.length+' نتيجة (تُفتح في Excel)');};
   $('#qPrint').onclick=()=>window.print();}
 document.addEventListener('keydown',e=>{if(e.key==='/'&&ME&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();if(PAGE!=='query')go('query');setTimeout(()=>$('#qIn')&&$('#qIn').focus(),50);}});
+
+/* =========================================================
+   الماسح الضوئي بكاميرا الهاتف (دون أي مكتبة خارجية)
+   كشف حواف الورقة ← تصحيح المنظور ← تحسين بمظهر السكانر
+   ========================================================= */
+const CAM_ICO='<svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const SCAN_MODES=[['magic','ألوان محسّنة'],['bw','سكانر أبيض وأسود'],['gray','رمادي'],['orig','الأصل']];
+let SC=null;
+
+/* ---------- أدوات الصور ---------- */
+const mkCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src;});}
+function fitCanvas(src,max){const s=Math.min(1,max/Math.max(src.width,src.height)),c=mkCanvas(Math.round(src.width*s),Math.round(src.height*s));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c;}
+function rotate90(c){const r=mkCanvas(c.height,c.width),x=r.getContext('2d');x.translate(r.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);return r;}
+
+/* كشف الورقة: عتبة Otsu ← أكبر منطقة فاتحة ← الزوايا الأربع بالقُطرين */
+function detectQuad(c){const s=fitCanvas(c,360),w=s.width,h=s.height,d=s.getContext('2d').getImageData(0,0,w,h).data,L=new Uint8Array(w*h),hist=new Array(256).fill(0);
+  for(let i=0;i<w*h;i++){const v=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;L[i]=v;hist[v]++;}
+  let sum=0,sumB=0,wB=0,best=0,th=128;for(let i=0;i<256;i++)sum+=i*hist[i];
+  for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=w*h-wB;if(!wF)break;sumB+=t*hist[t];const mB=sumB/wB,mF=(sum-sumB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;th=t;}}
+  const lab=new Int32Array(w*h).fill(-1),q=new Int32Array(w*h);let bestN=0,bestId=-1,id=0;
+  for(let i=0;i<w*h;i++){if(L[i]<=th||lab[i]!==-1)continue;let qh=0,qt=0,n=0;q[qt++]=i;lab[i]=id;
+    while(qh<qt){const p=q[qh++];n++;const x=p%w,y=(p/w)|0;for(const [nx,ny] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){if(nx<0||ny<0||nx>=w||ny>=h)continue;const k=ny*w+nx;if(lab[k]===-1&&L[k]>th){lab[k]=id;q[qt++]=k;}}}
+    if(n>bestN){bestN=n;bestId=id;}id++;}
+  const def=()=>{const m=.07;return [[c.width*m,c.height*m],[c.width*(1-m),c.height*m],[c.width*(1-m),c.height*(1-m)],[c.width*m,c.height*(1-m)]];};
+  if(bestN<w*h*.12||bestN>w*h*.97)return def();
+  let tl=[0,0,1e9],tr=[0,0,-1e9],br=[0,0,-1e9],bl=[0,0,1e9];
+  for(let i=0;i<w*h;i++){if(lab[i]!==bestId)continue;const x=i%w,y=(i/w)|0;
+    if(x+y<tl[2])tl=[x,y,x+y];if(x+y>br[2])br=[x,y,x+y];if(x-y>tr[2])tr=[x,y,x-y];if(x-y<bl[2])bl=[x,y,x-y];}
+  const k=c.width/w;return [tl,tr,br,bl].map(p=>[p[0]*k,p[1]*k]);}
+
+/* تصحيح المنظور: مصفوفة التحويل من المستطيل الناتج إلى الرباعي في الصورة الأصلية */
+function homography(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v);}
+  for(let i=0;i<8;i++){let m=i;for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];
+    for(let r=0;r<8;r++){if(r===i)continue;const f=A[r][i]/A[i][i];for(let c=i;c<8;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i];}}
+  return b.map((v,i)=>v/A[i][i]).concat(1);}
+/* تقدير النسبة الحقيقية للورقة مع تصحيح المنظور (طريقة Zhang & He لمسح السبورات) */
+function trueRatio(q,w,h){const [tl,tr,br,bl]=q,u0=w/2,v0=h/2,m1=[tl[0],tl[1],1],m2=[tr[0],tr[1],1],m3=[bl[0],bl[1],1],m4=[br[0],br[1],1];
+  const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const k2=dt(cr(m1,m4),m3)/dt(cr(m2,m4),m3),k3=dt(cr(m1,m4),m2)/dt(cr(m3,m4),m2);
+  const n2=[k2*m2[0]-m1[0],k2*m2[1]-m1[1],k2-1],n3=[k3*m3[0]-m1[0],k3*m3[1]-m1[1],k3-1];
+  if(Math.abs(n2[2])<1e-6||Math.abs(n3[2])<1e-6)return null;
+  const f2=-((n2[0]*n3[0]-(n2[0]*n3[2]+n2[2]*n3[0])*u0+n2[2]*n3[2]*u0*u0)+(n2[1]*n3[1]-(n2[1]*n3[2]+n2[2]*n3[1])*v0+n2[2]*n3[2]*v0*v0))/(n2[2]*n3[2]);
+  if(!(f2>0))return null;const f=Math.sqrt(f2),Ai=v=>[(v[0]-u0*v[2])/f,(v[1]-v0*v[2])/f,v[2]],a=Ai(n2),b=Ai(n3);
+  const r=Math.sqrt(dt(a,a)/dt(b,b));return isFinite(r)&&r>.2&&r<5?r:null;}
+function warp(c,quad){const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  let W=(dist(quad[0],quad[1])+dist(quad[3],quad[2]))/2,H=(dist(quad[0],quad[3])+dist(quad[1],quad[2]))/2;
+  const tr=trueRatio(quad,c.width,c.height);if(tr)H=W/tr;
+  /* إن قاربت النسبة مقاس A4 تُضبط عليه بدقة */
+  const r=H/W;if(Math.abs(r-Math.SQRT2)<.12)H=W*Math.SQRT2;else if(Math.abs(1/r-Math.SQRT2)<.12)W=H*Math.SQRT2;
+  const s=Math.min(1,1600/Math.max(W,H),1600/Math.min(W,H)*1.5);W=Math.round(W*s);H=Math.round(H*s);
+  const Hm=homography([[0,0],[W,0],[W,H],[0,H]],quad),sd=c.getContext('2d').getImageData(0,0,c.width,c.height),S=sd.data,sw=c.width,sh=c.height;
+  const out=mkCanvas(W,H),od=out.getContext('2d').createImageData(W,H),O=od.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const z=Hm[6]*x+Hm[7]*y+1,u=(Hm[0]*x+Hm[1]*y+Hm[2])/z,v=(Hm[3]*x+Hm[4]*y+Hm[5])/z;
+    const x0=Math.floor(u),y0=Math.floor(v),o=(y*W+x)*4;if(x0<0||y0<0||x0>=sw-1||y0>=sh-1){O[o]=O[o+1]=O[o+2]=255;O[o+3]=255;continue;}
+    const fx=u-x0,fy=v-y0,i00=(y0*sw+x0)*4,i10=i00+4,i01=i00+sw*4,i11=i01+4;
+    for(let k=0;k<3;k++)O[o+k]=(S[i00+k]*(1-fx)+S[i10+k]*fx)*(1-fy)+(S[i01+k]*(1-fx)+S[i11+k]*fx)*fy;O[o+3]=255;}
+  out.getContext('2d').putImageData(od,0,0);return out;}
+
+/* التحسين: تقدير الإضاءة بالخلفية المموّهة ثم تقسيم الصورة عليها ← خلفية بيضاء ونص واضح */
+function enhance(c,mode){if(mode==='orig')return c;const W=c.width,H=c.height,out=mkCanvas(W,H),ox=out.getContext('2d');
+  const bgS=mkCanvas(Math.max(8,W>>4),Math.max(8,H>>4)),bx=bgS.getContext('2d');bx.filter='blur(6px)';bx.drawImage(c,0,0,bgS.width,bgS.height);
+  const bg=mkCanvas(W,H),bgx=bg.getContext('2d');bgx.imageSmoothingQuality='high';bgx.drawImage(bgS,0,0,W,H);
+  const B=bgx.getImageData(0,0,W,H).data,id=c.getContext('2d').getImageData(0,0,W,H),P=id.data;
+  for(let i=0;i<P.length;i+=4){let r=Math.min(255,P[i]/Math.max(1,B[i])*240),g=Math.min(255,P[i+1]/Math.max(1,B[i+1])*240),b=Math.min(255,P[i+2]/Math.max(1,B[i+2])*240);
+    const cv=v=>v>=225?255:v<=60?v*.6:((v-60)/165)**1.35*255;
+    if(mode==='magic'){r=cv(r);g=cv(g);b=cv(b);}
+    else{const l=r*.299+g*.587+b*.114;if(mode==='gray'){const v=cv(l);r=g=b=v;}else{const v=l>175?255:l<120?0:(l-120)/55*255;r=g=b=v;}}
+    P[i]=r;P[i+1]=g;P[i+2]=b;}
+  ox.putImageData(id,0,0);return out;}
+
+/* ---------- الواجهة ---------- */
+function openScanner(onDone){SC={pages:[],onDone,stream:null,raw:null,quad:null,mode:'magic',step:'cam'};
+  const w=document.createElement('div');w.className='scan-wrap';w.id='scanW';$('#modalRoot').appendChild(w);MS.push(w);scStep();}
+function scClose(){if(SC&&SC.stream)SC.stream.getTracks().forEach(t=>t.stop());const w=$('#scanW');if(w){const i=MS.indexOf(w);if(i>=0)MS.splice(i,1);w.remove();}SC=null;}
+function scHead(t){return `<div class="sc-h"><button class="sc-x" data-scx aria-label="إغلاق">✕</button><b>${t}</b><span class="sc-n">${SC.pages.length?SC.pages.length===1?'صفحة واحدة':SC.pages.length===2?'صفحتان':SC.pages.length+' صفحات':''}</span></div>`;}
+function scStrip(){return SC.pages.length?`<div class="sc-strip">${SC.pages.map((p,i)=>`<div class="sc-th"><img src="${p.prev}" alt="صفحة ${i+1}"><span>${i+1}</span><button data-scdel="${i}" aria-label="حذف">✕</button></div>`).join('')}</div>`:'';}
+async function scStep(){const w=$('#scanW');if(!w||!SC)return;
+  if(SC.step==='cam'){
+    w.innerHTML=`${scHead('المسح الضوئي')}<div class="sc-cam"><video id="scV" playsinline autoplay muted></video><div class="sc-guide"><i></i><i></i><i></i><i></i></div>
+      <div class="sc-msg" id="scMsg">ضع المستند داخل الإطار على سطح داكن، وثبّت الهاتف</div></div>${scStrip()}
+      <div class="sc-bar"><label class="sc-side">${I('download',20)}<span>من الصور</span><input type="file" accept="image/*" id="scG" hidden multiple></label>
+        <button class="sc-shot" id="scShot" aria-label="التقاط"></button>
+        ${SC.pages.length?`<button class="sc-side" id="scFin">${I('check',20)}<span>حفظ (${SC.pages.length})</span></button>`:'<span class="sc-side"></span>'}</div>
+      <input type="file" accept="image/*" capture="environment" id="scC" hidden>`;
+    bindScCommon(w);
+    $('#scG').onchange=async e=>{for(const f of e.target.files){const im=await loadImg(URL.createObjectURL(f));SC.raw=fitCanvas(im,2600);SC.quad=detectQuad(SC.raw);if(e.target.files.length>1){await scAddPage();}else{scStop();SC.step='adj';scStep();return;}}scStep();};
+    $('#scC').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=await loadImg(URL.createObjectURL(f));SC.raw=fitCanvas(im,2600);SC.quad=detectQuad(SC.raw);SC.step='adj';scStep();};
+    $('#scFin')&&($('#scFin').onclick=scFinish);
+    try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
+      if(!SC.stream)SC.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440}},audio:false});
+      const v=$('#scV');v.srcObject=SC.stream;await v.play().catch(()=>{});
+      $('#scShot').onclick=async()=>{const v=$('#scV');if(!v||!v.videoWidth)return;let c;
+        try{const tr=SC.stream.getVideoTracks()[0];if(window.ImageCapture){const blob=await new ImageCapture(tr).takePhoto();c=fitCanvas(await loadImg(URL.createObjectURL(blob)),2600);}}catch(e){}
+        if(!c){c=mkCanvas(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,0);}
+        w.classList.add('flash');setTimeout(()=>w.classList.remove('flash'),180);SC.raw=c;SC.quad=detectQuad(c);scStop();SC.step='adj';scStep();};
+    }catch(e){$('#scMsg').textContent='تعذّر تشغيل الكاميرا هنا؛ اضغط زر الالتقاط لفتح كاميرا الهاتف، أو اختر من الصور';$('#scV').style.display='none';
+      $('#scShot').onclick=()=>$('#scC').click();}
+    return;}
+  if(SC.step==='adj'){
+    w.innerHTML=`${scHead('تحديد حواف المستند')}<div class="sc-stage" id="scStage"><canvas id="scA"></canvas><svg id="scSvg"><polygon id="scPoly"/></svg>${[0,1,2,3].map(i=>`<span class="sc-hd" data-h="${i}"></span>`).join('')}</div>
+      <div class="sc-msg2">اسحب الزوايا الأربع لتطابق حواف الورقة</div>
+      <div class="sc-bar"><button class="sc-side" id="scRe">${I('refresh',20)}<span>إعادة التصوير</span></button><button class="sc-side" id="scRot">${I('undo',20)}<span>تدوير</span></button>
+        <button class="sc-side" id="scAuto">${I('eye',20)}<span>كشف تلقائي</span></button><button class="btn btn-gold" id="scNext">${I('check',17)} متابعة</button></div>`;
+    bindScCommon(w);const cv=$('#scA'),st=$('#scStage');
+    const draw=()=>{const R=st.getBoundingClientRect(),s=Math.min(R.width/SC.raw.width,R.height/SC.raw.height);cv.width=Math.round(SC.raw.width*s);cv.height=Math.round(SC.raw.height*s);
+      cv.getContext('2d').drawImage(SC.raw,0,0,cv.width,cv.height);SC.sc=s;const ox=(R.width-cv.width)/2,oy=(R.height-cv.height)/2;SC.off=[ox,oy];cv.style.left=ox+'px';cv.style.top=oy+'px';place();};
+    const place=()=>{const [ox,oy]=SC.off,s=SC.sc;$$('.sc-hd',st).forEach((h,i)=>{h.style.left=(ox+SC.quad[i][0]*s)+'px';h.style.top=(oy+SC.quad[i][1]*s)+'px';});
+      $('#scPoly').setAttribute('points',SC.quad.map(p=>(ox+p[0]*s)+','+(oy+p[1]*s)).join(' '));};
+    requestAnimationFrame(draw);
+    $$('.sc-hd',st).forEach(h=>{h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);h.classList.add('on');const i=+h.dataset.h;
+      h.onpointermove=ev=>{const R=st.getBoundingClientRect(),[ox,oy]=SC.off,s=SC.sc;SC.quad[i]=[Math.max(0,Math.min(SC.raw.width,(ev.clientX-R.left-ox)/s)),Math.max(0,Math.min(SC.raw.height,(ev.clientY-R.top-oy)/s))];place();};
+      h.onpointerup=()=>{h.classList.remove('on');h.onpointermove=null;};};});
+    $('#scRe').onclick=()=>{SC.step='cam';scStep();};
+    $('#scRot').onclick=()=>{SC.raw=rotate90(SC.raw);SC.quad=detectQuad(SC.raw);draw();};
+    $('#scAuto').onclick=()=>{SC.quad=detectQuad(SC.raw);place();toast('حُددت حواف المستند تلقائياً');};
+    $('#scNext').onclick=()=>{$('#scNext').innerHTML='<span class="spin"></span>';setTimeout(()=>{SC.flat=warp(SC.raw,SC.quad);SC.step='enh';scStep();},30);};
+    return;}
+  if(SC.step==='enh'){
+    w.innerHTML=`${scHead('تحسين الصورة')}<div class="sc-res"><img id="scR" alt="المعاينة"></div>
+      <div class="sc-modes">${SCAN_MODES.map(([k,l])=>`<button class="${SC.mode===k?'on':''}" data-scm="${k}">${l}</button>`).join('')}</div>${scStrip()}
+      <div class="sc-bar"><button class="sc-side" id="scBack">${I('undo',20)}<span>تعديل الحواف</span></button><button class="sc-side" id="scMore">${CAM_ICO}<span>صفحة أخرى</span></button>
+        <button class="btn btn-gold" id="scSave">${I('check',17)} حفظ</button></div>`;
+    bindScCommon(w);const show=()=>{SC.out=enhance(SC.flat,SC.mode);$('#scR').src=SC.out.toDataURL('image/jpeg',.9);};show();
+    $$('[data-scm]').forEach(b=>b.onclick=()=>{SC.mode=b.dataset.scm;$$('[data-scm]').forEach(x=>x.classList.toggle('on',x===b));show();});
+    $('#scBack').onclick=()=>{SC.step='adj';scStep();};
+    $('#scMore').onclick=async()=>{await scAddPage();SC.step='cam';scStep();};
+    $('#scSave').onclick=async()=>{await scAddPage();scFinish();};}}
+function scStop(){if(SC&&SC.stream){SC.stream.getTracks().forEach(t=>t.stop());SC.stream=null;}}
+async function scAddPage(){if(!SC.out){SC.flat=SC.flat||warp(SC.raw,SC.quad);SC.out=enhance(SC.flat,SC.mode);}
+  const full=fitCanvas(SC.out,1240).toDataURL('image/jpeg',.78),prev=fitCanvas(SC.out,360).toDataURL('image/jpeg',.72);
+  SC.pages.push({full,prev});SC.out=null;SC.flat=null;SC.raw=null;}
+function scFinish(){const pages=SC.pages,cb=SC.onDone;scClose();if(!pages.length)return;
+  const t=new Date(now()),stamp=t.getFullYear()+p2(t.getMonth()+1)+p2(t.getDate());
+  cb(pages.map((p,i)=>({id:uid(),name:`مسح ضوئي ${stamp} — صفحة ${i+1}.jpg`,type:'img',scan:1,size:Math.round(p.full.length*.75),thumb:p.prev,full:p.full})));
+  toast(pages.length===1?'أُضيفت صفحة ممسوحة ضوئياً':'أُضيفت '+pages.length+' صفحات ممسوحة ضوئياً');}
+function bindScCommon(w){$('[data-scx]',w).onclick=()=>scClose();
+  $$('[data-scdel]',w).forEach(b=>b.onclick=()=>{SC.pages.splice(+b.dataset.scdel,1);scStep();});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SC){e.stopImmediatePropagation();scClose();}},true);
 /* ---------------- التشغيل ---------------- */
 try{const th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}
 window.addEventListener('storage',ev=>{if(ev.key===KEY&&ME){load();go(PAGE,true);}});
