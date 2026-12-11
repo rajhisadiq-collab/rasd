@@ -302,14 +302,17 @@ const contractOf=v=>({number:v.number.trim(),value:Number(String(v.value).replac
 /* ---------- فتح ملف مشروع ---------- */
 let F=null;
 PAGES.new=()=>{if(!canOpen()){$('#page').innerHTML=emptyB('key','لا تملك صلاحية فتح ملف العطاء');return;}
-  if(!F)F={m:D.ministries[0]?.id||'',e:'',p:'',t:{refDate:isoD(now()),docs:[]},c:{refDate:isoD(now()),docs:[]},withC:false};
-  const m=D.ministries.find(x=>x.id===F.m),ents=m?m.entities:[];if(!ents.find(x=>x.id===F.e))F.e=ents[0]?.id||'';
+  const MINS=allowedMins(ME.u);
+  if(!F)F={m:MINS[0]?.id||'',e:'',p:'',t:{refDate:isoD(now()),docs:[]},c:{refDate:isoD(now()),docs:[]},withC:false};
+  if(!MINS.find(x=>x.id===F.m))F.m=MINS[0]?.id||'';
+  const m=MINS.find(x=>x.id===F.m),ents=m?m.entities.filter(e=>entAllowed(ME.u,m.id,e.id)):[];if(!ents.find(x=>x.id===F.e))F.e=ents[0]?.id||'';
   const e=ents.find(x=>x.id===F.e),projs=e?e.projects:[];if(F.p!=='__new'&&!projs.find(x=>x.id===F.p))F.p=projs[0]?.id||'__new';
   const opt=(L,sel)=>L.map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('');
   $('#page').innerHTML=`<div class="grid ncg">
   <div>
+    ${ME.role==='mem'?`<div class="annot mb">${I('key',15)} نطاق صلاحيتك في فتح العطاء: <b>${esc(scopeText(ME.u))}</b></div>`:''}
     <div class="card"><h3>${I('briefcase',18)} أولاً: الجهة والمشروع</h3><div class="f3">
-      <div class="field"><label>الوزارة ${R}</label><select class="inp" data-f="m">${opt(D.ministries,F.m)}</select></div>
+      <div class="field"><label>الوزارة ${R}</label><select class="inp" data-f="m">${opt(MINS,F.m)}</select></div>
       <div class="field"><label>الجهة ${R}</label><select class="inp" data-f="e">${opt(ents,F.e)||'<option value="">— تُضاف الجهة من شاشة التكوين —</option>'}</select></div>
       <div class="field"><label>المشروع ${R}</label><select class="inp" data-f="p">${opt(projs,F.p)}<option value="__new" ${F.p==='__new'?'selected':''}>+ مشروع جديد…</option></select></div></div>
       ${F.p==='__new'?`<div class="field"><label>مسمّى المشروع الجديد ${R}</label><input class="inp" data-f="pname" value="${esc(F.pname||'')}"></div>`:''}
@@ -352,6 +355,7 @@ document.addEventListener('change',e=>{if(!F||PAGE!=='new')return;const f=e.targ
   if(['m','e','p'].includes(f)){if(f==='m'){F.e='';F.p='';}if(f==='e')F.p='';go('new',true);}});
 function saveProject(){
   if(!F.m||!F.e)return toast('يتعيّن تحديد الوزارة والجهة',1);
+  if(!entAllowed(ME.u,F.m,F.e))return toast('لا تملك صلاحية فتح العطاء لهذه الجهة',1);
   if(F.p==='__new'&&!String(F.pname||'').trim())return toast('يتعيّن إدخال مسمّى المشروع الجديد',1);
   if(!String(F.t.ref||'').trim())return toast('يتعيّن إدخال الرقم الإشاري للعطاء',1);
   if(!F.t.refDate||fromIso(F.t.refDate)>now())return toast('تاريخ ورود كتاب العطاء غير صحيح',1);
@@ -658,9 +662,15 @@ function openLeave(id){const x=D.leaves.find(y=>y.id===id);if(!x)return;const u=
    محاضر الاجتماعات والمذكرات (A4) والمحادثة مع المدير العام
    ========================================================= */
 const ORD=['أولاً','ثانياً','ثالثاً','رابعاً','خامساً','سادساً','سابعاً','ثامناً','تاسعاً','عاشراً','حادي عشر','ثاني عشر','ثالث عشر','رابع عشر','خامس عشر','سادس عشر','سابع عشر','ثامن عشر','تاسع عشر','عشرون'];
-const canOpen=()=>ME.role==='sec'||(ME.role==='mem'&&!!(D.perms&&D.perms[ME.u]&&D.perms[ME.u].open));
+/* صلاحية فتح العطاء: يمنحها مدير الإدارة لكل عضو، لجميع الجهات أو لجهات محددة (الوزارة كاملة أو جهات بعينها) */
+const permOf=u=>(D.perms&&D.perms[u])||{open:false,scope:'some',mins:[],ents:[]};
+function entAllowed(u,mid,eid){if(USERS[u]&&USERS[u].role==='sec')return true;const p=permOf(u);if(!p.open)return false;if(p.scope==='all')return true;return (p.mins||[]).includes(mid)||(p.ents||[]).includes(eid);}
+const allowedMins=u=>D.ministries.filter(m=>m.entities.some(e=>entAllowed(u,m.id,e.id))||(permOf(u).mins||[]).includes(m.id));
+const canOpen=()=>ME.role==='sec'||(ME.role==='mem'&&permOf(ME.u).open&&(permOf(ME.u).scope==='all'||(permOf(ME.u).mins||[]).length+(permOf(ME.u).ents||[]).length>0));
+function scopeText(u){const p=permOf(u);if(!p.open)return 'لا يملك صلاحية فتح العطاء';if(p.scope==='all')return 'جميع الوزارات والجهات';
+  const L=[];D.ministries.forEach(m=>{if((p.mins||[]).includes(m.id))L.push(m.name+' (جميع جهاتها)');else m.entities.forEach(e=>{if((p.ents||[]).includes(e.id))L.push(e.name);});});return L.length?L.join('، '):'لم تُحدَّد جهات بعد';}
 const memoUnread=()=>ME.role==='gm'?D.memos.filter(m=>m.status==='sent'&&!m.seenGm).length:ME.role==='mem'?D.memos.filter(m=>m.by===ME.u&&m.chat.some(c=>c.by!==ME.u&&c.at>(m.seenBy||0))).length:0;
-function seedMemos(t){D.perms={khaled:{open:true}};
+function seedMemos(t){const h=D.ministries[0];D.perms={khaled:{open:true,scope:'some',mins:[h.id],ents:[]}};
   D.memos=[{id:uid(),no:1,by:'khaled',subject:'عطاء توريد وتركيب منظومة الطاقة الشمسية — مستشفى الخضراء',date:isoD(t-1*DAY),place:'مقر جهاز تنفيذ مشروعات الصحة',attendees:'مندوب الجهة المالكة، ولجنة فتح المظاريف، وممثلو الشركات المتقدمة',
     body:'انعقد الاجتماع بحضور ثلاث شركات متقدمة، وتبيّن أن إحداها لم تُرفق شهادة السداد الضريبي.\nلوحظ أن كراسة الشروط لم تحدد مدة الضمان للألواح الشمسية، ويُقترح ألا تقل عن عشر سنوات.\nقيمة العرض الأدنى تقل عن التقدير المبدئي بنسبة 18%، مما يستوجب التحقق من جدية العرض.\nيُوصى بفتح ملف العطاء في المنظومة وإحالته لإدارة فحص العقود للدراسة.',
     status:'sent',at:t-1*DAY,sentAt:t-1*DAY+3600e3,seenGm:true,seenBy:0,pid:null,
@@ -764,12 +774,22 @@ window.addEventListener('resize',()=>fitA4(document));
 
 /* ---------- صلاحيات أعضاء الإدارة (لمدير الإدارة) ---------- */
 PAGES.members=()=>{const L=Object.values(USERS).filter(u=>u.mgr===ME.u);D.perms=D.perms||{};
-  $('#page').innerHTML=`<div class="card" style="padding:6px">${L.map((u,i)=>{const on=!!(D.perms[u.u]&&D.perms[u.u].open);return `<div class="req-row" style="animation-delay:${i*35}ms;cursor:default">${av(u,44)}
-    <div><b>${esc(u.name)}</b><div class="muted" style="font-size:13px">${ROLE[u.role]} · التقارير اليومية: ${D.daily.filter(x=>x.by===u.u).length} · المحاضر المرسلة: ${D.memos.filter(m=>m.by===u.u&&m.status==='sent').length}</div></div>
-    <label class="chk" style="margin:0"><input type="checkbox" data-perm="${u.u}" ${on?'checked':''}><span><b>صلاحية فتح العطاء</b></span></label></div>`;}).join('')||emptyB('users','لا يوجد أعضاء تابعون لإدارتكم')}</div>
-    <div class="muted" style="font-size:13px;margin-top:10px">العضو المخوَّل يفتح ملف العطاء بنفسه، ويُحال إلى المدير العام وفق التسلسل ذاته، ويُحتسب على الملف ما يُحتسب على قيد الأمينة الإدارية.</div>`;
-  $$('[data-perm]').forEach(c=>c.onchange=()=>{D.perms[c.dataset.perm]={open:c.checked};save();toast(c.checked?'مُنحت صلاحية فتح العطاء':'سُحبت صلاحية فتح العطاء');
-    notifyX(c.dataset.perm,c.checked?'مُنحت صلاحية فتح العطاء':'سُحبت صلاحية فتح العطاء','بقرار من '+ME.name,'refer',{});});};
+  $('#page').innerHTML=`<div class="annot mb">يحدّد مدير الإدارة لكل عضو أو مهندس صلاحية فتح العطاء، ونطاقها: <b>جميع الجهات</b>، أو <b>جهات محددة</b> (وزارة كاملة بجميع جهاتها الحالية واللاحقة، أو جهات بعينها). ولا يظهر للعضو عند فتح العطاء إلا ما أُذن له به.</div>
+  ${L.map((u,i)=>{const p=permOf(u.u);return `<div class="card mt" style="animation-delay:${i*.05}s" data-pu="${u.u}">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">${av(u,44)}<div style="flex:1;min-width:180px"><b style="font-size:16px">${esc(u.name)}</b><div class="muted" style="font-size:13px">${ROLE[u.role]} · المحاضر المرسلة: ${D.memos.filter(m=>m.by===u.u&&m.status==='sent').length} · العطاءات المفتوحة: ${D.projects.filter(x=>x.createdBy===u.u).length}</div></div>
+      <label class="sw"><input type="checkbox" data-po ${p.open?'checked':''}><span></span><b>صلاحية فتح العطاء</b></label></div>
+    ${p.open?`<div class="mt"><div class="seg2" role="radiogroup" aria-label="نطاق الصلاحية">
+        <button type="button" role="radio" aria-checked="${p.scope!=='all'}" class="${p.scope!=='all'?'on':''}" data-ps="some">${I('key',20)}<b>جهات محددة</b><small>يفتح العطاء للجهات المختارة أدناه فقط</small></button>
+        <button type="button" role="radio" aria-checked="${p.scope==='all'}" class="${p.scope==='all'?'on':''}" data-ps="all">${I('users2',20)}<b>جميع الوزارات والجهات</b><small>دون قيد على الجهة</small></button></div>
+      ${p.scope!=='all'?`<div class="ptree mt">${D.ministries.map(m=>{const mon=(p.mins||[]).includes(m.id);return `<div class="ptm"><label class="chk" style="margin:0"><input type="checkbox" data-pm="${m.id}" ${mon?'checked':''}><span><b>${esc(m.name)}</b> <span class="muted" style="font-size:12px">— الوزارة كاملة</span></span></label>
+        <div class="pte">${m.entities.map(e=>`<label class="chk ${mon?'dis':''}"><input type="checkbox" data-pe="${e.id}" ${mon||(p.ents||[]).includes(e.id)?'checked':''} ${mon?'disabled':''}><span>${esc(e.name)}</span></label>`).join('')||'<div class="muted" style="font-size:13px">لا توجد جهات</div>'}</div></div>`;}).join('')}</div>`:''}
+      <div class="muted" style="font-size:13px;margin-top:10px"><b>النطاق الحالي:</b> ${esc(scopeText(u.u))}</div></div>`:''}</div>`;}).join('')||emptyB('users','لا يوجد أعضاء تابعون لإدارتكم')}`;
+  $$('[data-pu]').forEach(card=>{const u=card.dataset.pu,p=D.perms[u]=Object.assign({open:false,scope:'some',mins:[],ents:[]},D.perms[u]);
+    const done=(msg)=>{save();go('members',true);if(msg){toast(msg);notifyX(u,'تعديل صلاحية فتح العطاء',scopeText(u)+' — بقرار من '+ME.name,'refer',{});}};
+    $('[data-po]',card).onchange=e=>{p.open=e.target.checked;done(p.open?'مُنحت صلاحية فتح العطاء':'سُحبت صلاحية فتح العطاء');};
+    $$('[data-ps]',card).forEach(b=>b.onclick=()=>{p.scope=b.dataset.ps;done('عُدِّل نطاق الصلاحية');});
+    $$('[data-pm]',card).forEach(c=>c.onchange=()=>{const id=c.dataset.pm;p.mins=(p.mins||[]).filter(x=>x!==id);if(c.checked){p.mins.push(id);const m=D.ministries.find(x=>x.id===id);p.ents=(p.ents||[]).filter(x=>!m.entities.some(e=>e.id===x));}done('عُدِّل نطاق الصلاحية');});
+    $$('[data-pe]',card).forEach(c=>c.onchange=()=>{const id=c.dataset.pe;p.ents=(p.ents||[]).filter(x=>x!==id);if(c.checked)p.ents.push(id);done('عُدِّل نطاق الصلاحية');});});};
 /* ---------------- التشغيل ---------------- */
 try{const th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}
 window.addEventListener('storage',ev=>{if(ev.key===KEY&&ME){load();go(PAGE,true);}});

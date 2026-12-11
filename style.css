@@ -1423,3 +1423,12 @@ button.uab{cursor:pointer}
   body.printing .a4wrap{gap:0;--z:1!important;display:block}
   body.printing .a4{box-shadow:none;border:0;zoom:1!important;page-break-after:always;break-after:page}
 }
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:46px;height:26px;border-radius:99px;background:var(--surface3);position:relative;transition:.2s;flex:none}
+.sw span::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.sw input:checked+span{background:var(--ok)}.sw input:checked+span::after{right:23px}
+.sw input:focus-visible+span{outline:2px solid var(--primary);outline-offset:2px}
+.ptree{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ptm{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface2)}
+.pte{padding:8px 14px 0 0}.pte .chk{margin-bottom:6px;padding:8px 10px;min-height:0}.chk.dis{opacity:.6}
