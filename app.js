@@ -13,7 +13,7 @@ const USERS={
   fahs:{id:3,u:'fahs',name:'نصرالدين سليمان',role:'fahs'}};
 const ROLE={sec:'أمينة إدارية',gm:'المدير العام',fahs:'مدير إدارة فحص العقود'};
 const DEPS={fahs:{name:'إدارة فحص العقود',mgr:'أ. نصرالدين سليمان',lead:true},pay:{name:'إدارة مراجعة الدفعات',mgr:'أ. ناصر دايرالليل'},exec:{name:'إدارة متابعة تنفيذ المشروعات',mgr:'أ. يوسف الشهوبي'}};
-const RST={gm:['قيد التأشير لدى المدير العام','ch-gold'],study:['قيد الدراسة لدى الإدارات المختصة','ch-info'],approved:['صدرت الموافقة','ch-ok'],rejected:['صدر الرفض','ch-bad']};
+const RST={gm:['قيد التهميش لدى المدير العام','ch-gold'],study:['قيد الدراسة لدى الإدارات المختصة','ch-info'],approved:['صدرت الموافقة','ch-ok'],rejected:['صدر الرفض','ch-bad']};
 const KIND={tender:'العطاء',contract:'العقد',both:'العطاء والعقد'};
 const AVC=['#0f6b62','#1d4ed8','#7c3aed','#be185d','#c2410c','#0e7490'];
 
@@ -83,7 +83,7 @@ const last=p=>p.reviews[p.reviews.length-1];
 const pending=p=>p.reviews.find(r=>r.status==='gm'||r.status==='study');
 const contractApproved=p=>p.contract&&p.reviews.some(r=>(r.kind==='contract'||r.kind==='both')&&r.status==='approved');
 function stage(p){if(contractApproved(p))return ['مرحلة المستخلصات','ch-ok'];if(p.contract)return ['مرحلة العقد','ch-info'];return ['مرحلة العطاء','ch-gold'];}
-/* المهلة القانونية: 30 يوماً من تاريخ كتاب العطاء، ولا يوقفها إلا تأشيرة المدير العام وإحالته. العقد لا تسري عليه مهلة. */
+/* المهلة القانونية: 30 يوماً من تاريخ كتاب العطاء، ولا يوقفها إلا تهميش المدير العام وإحالته. العقد لا تسري عليه مهلة. */
 const dayStart=ms=>{const d=new Date(ms);d.setHours(0,0,0,0);return d.getTime();};
 const fromIso=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).getTime();};
 const tenderRv=p=>p.reviews[0];
@@ -91,7 +91,7 @@ function timer(p){const start=fromIso(p.tender.refDate),r0=tenderRv(p),stopped=!
   const el=Math.max(1,Math.floor((dayStart(end)-start)/DAY)+1),left=LIMIT-el,over=el>LIMIT;
   let k='g';if(over)k='r';else if(el>=26)k='o';else if(el>=21)k='y';
   const ch={g:'ch-ok',y:'ch-warn',o:'ch-em',r:'ch-bad'}[k];
-  const label=over?(stopped?'أُحيل بعد انقضاء المهلة':'تجاوز الرقابة'):stopped?'أُحيل في اليوم '+el:'اليوم '+el+' من 30';
+  const label=over?(stopped?'أُحيل بعد انتهاء المهلة':'انتهت المهلة'):stopped?'أُحيل في اليوم '+el:'اليوم '+el+' من 30';
   return {el,left,k,ch,label,frozen:stopped,over,deadline:start+(LIMIT-1)*DAY};}
 const entryDelay=p=>Math.max(0,Math.round((dayStart(p.createdAt)-fromIso(p.tender.refDate))/DAY));
 const lapsed=p=>timer(p).over;
@@ -101,9 +101,9 @@ const ALERT_DAYS=[20,25,28,29,30];
 function checkDeadlines(){let ch=false;D.projects.forEach(p=>{if(tenderRv(p).referredAt)return;const t=timer(p);p.al=p.al||{};
   const due=ALERT_DAYS.filter(d=>t.el>=d&&!p.al[d]);due.forEach(d=>p.al[d]=1);if(due.length)ch=true;
   if(t.el<=LIMIT)due.slice(-1).forEach(d=>{{const rem=LIMIT-d;
-    notify(['gm'],(d===30?'اليوم الأخير من المهلة القانونية':'تنبيه: متبقٍّ '+dys(rem)+' على انقضاء المهلة')+' — '+p.no,names(p).p+' · يتعيّن التأشير والإحالة قبل انقضاء المهلة تفادياً لتجاوز الرقابة','remind',p.id);}});
-  if(t.el>LIMIT&&!p.al.x){p.al.x=1;ch=true;notify(['gm','fahs','amina'],'انقضاء المهلة القانونية وتجاوز الرقابة — '+p.no,names(p).p+' · انقضت ثلاثون يوماً من تاريخ كتاب العطاء دون تأشير وإحالة','remind',p.id);
-    p.log.push({at:now(),by:'system',text:'انقضت المهلة القانونية (30 يوماً من تاريخ كتاب العطاء) دون تأشير وإحالة، وثبت تجاوز الرقابة على المشروع'});}});if(ch)save();}
+    notify(['gm'],(d===30?'اليوم الأخير من المهلة القانونية':'تنبيه: متبقٍّ '+dys(rem)+' على انتهاء المهلة')+' — '+p.no,names(p).p+' · يتعيّن التهميش والإحالة قبل انتهاء المهلة القانونية','remind',p.id);}});
+  if(t.el>LIMIT&&!p.al.x){p.al.x=1;ch=true;notify(['gm','fahs','amina'],'انتهت المهلة القانونية — '+p.no,names(p).p+' · انقضت ثلاثون يوماً من تاريخ كتاب العطاء دون تهميش وإحالة','remind',p.id);
+    p.log.push({at:now(),by:'system',text:'انتهت المهلة القانونية (30 يوماً من تاريخ كتاب العطاء) دون تهميش وإحالة'});}});if(ch)save();}
 const unread=()=>D.notifs.filter(n=>n.to===ME.u&&!n.read).length;
 const visible=p=>ME.role!=='fahs'||p.reviews.some(r=>r.referred.includes('fahs'));
 function needsAction(p){const r=last(p);if(!r)return false;
@@ -242,7 +242,7 @@ function openMe(){if($('#mpop')){closePop();return;}closePop();const u=ME,p=docu
    ========================================================= */
 const PAGES={};
 function stepsOf(p){const r0=p.reviews[0]||{},cr=p.reviews.find(r=>r.kind==='contract'||r.kind==='both');
-  const s=[['قيد العطاء',1],['التأشير والإحالة',r0.status&&r0.status!=='gm'?1:0],['قرار العطاء',r0.decision?(r0.status==='rejected'?-1:1):0],
+  const s=[['قيد العطاء',1],['التهميش والإحالة',r0.status&&r0.status!=='gm'?1:0],['قرار العطاء',r0.decision?(r0.status==='rejected'?-1:1):0],
     ['العقد',cr&&cr.decision?(cr.status==='rejected'?-1:1):0],['المستخلصات',p.payments.length?1:0]];
   return `<div class="steps">${s.map(([t,d],i)=>`<div class="step ${d<0?'no':d?'done':''}"><div class="c">${d<0?'✕':d?'✓':i+1}</div>${t}</div>`).join('')}</div>`;}
 function pRow(p,i){const n=names(p),t=timer(p),r=last(p),st=RST[r.status],sg=stage(p);
@@ -257,8 +257,8 @@ const emptyB=(ic,t)=>`<div class="empty"><div class="e">${I(ic,34)}</div>${t}</d
 
 PAGES.dash=()=>{const L=D.projects.filter(visible),open=L.filter(pending);
   const act=sorted(L.filter(needsAction)),near=sorted(L.filter(p=>unref(p)&&timer(p).el>=21)),pays=L.flatMap(p=>p.payments.map(x=>({x,p}))).sort((a,b)=>b.x.at-a.x.at).slice(0,5);
-  const k=[['قيد التأشير لدى المدير العام',L.filter(p=>last(p).status==='gm').length,'var(--gold-soft)','file'],['قيد الدراسة',L.filter(p=>last(p).status==='study').length,'var(--info-soft)','hourglass'],
-    ['قاربت مهلتها على الانقضاء',L.filter(p=>unref(p)&&timer(p).el>=21&&timer(p).el<=LIMIT).length,'var(--em-soft)','clock'],['تجاوز الرقابة (انقضاء المهلة)',L.filter(lapsed).length,'var(--bad-soft)','alert']];
+  const k=[['قيد التهميش لدى المدير العام',L.filter(p=>last(p).status==='gm').length,'var(--gold-soft)','file'],['قيد الدراسة',L.filter(p=>last(p).status==='study').length,'var(--info-soft)','hourglass'],
+    ['قاربت مهلتها على الانتهاء',L.filter(p=>unref(p)&&timer(p).el>=21&&timer(p).el<=LIMIT).length,'var(--em-soft)','clock'],['انتهت المهلة القانونية',L.filter(lapsed).length,'var(--bad-soft)','alert']];
   $('#page').innerHTML=`
   <div class="card" style="background:var(--navy);color:#fff;border:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
     <div style="flex:1;min-width:180px"><div style="opacity:.7;font-size:13px">مرحباً بكم</div><div style="font-size:22px;font-weight:800">${esc(ME.role==='gm'?'السيد المدير العام':ME.role==='fahs'?'السيد مدير إدارة فحص العقود':ME.name)}</div>
@@ -267,7 +267,7 @@ PAGES.dash=()=>{const L=D.projects.filter(visible),open=L.filter(pending);
   <div class="grid g4 mt">${k.map(([t,v,bg,ic],i)=>`<div class="card stat" style="animation-delay:${i*.05}s"><div class="ico" style="background:${bg}">${I(ic,18)}</div><div class="k">${t}</div><div class="v" data-count="${v}">0</div></div>`).join('')}</div>
   <div class="grid g3 mt">
     <div class="card"><h3>${I('bell',18)} بحاجة إلى إجرائكم<span class="r">${act.length}</span></h3>${act.length?act.slice(0,6).map((p,i)=>`<div class="list-item" style="animation-delay:${i*30}ms" data-p="${p.id}"><div class="req-ic" style="width:36px;height:36px">${I('briefcase',17)}</div><div class="li-main"><b>${esc(names(p).p)}</b><small>${stage(p)[0]} · ${RST[last(p).status][0]}</small></div><span class="chip ${timer(p).ch}">${timer(p).el}</span></div>`).join(''):emptyB('check','لا توجد ملفات بحاجة إلى إجرائكم')}</div>
-    <div class="card"><h3>${I('clock',18)} ملفات قاربت مهلتها القانونية على الانقضاء<span class="r">${near.length}</span></h3>${near.length?near.slice(0,6).map((p,i)=>`<div class="list-item" style="animation-delay:${i*30}ms" data-p="${p.id}"><div class="li-main"><b>${esc(names(p).p)}</b><small>${esc(names(p).e)}</small></div><span class="chip ${timer(p).ch}">${timer(p).label}</span></div>`).join(''):emptyB('check','لا توجد ملفات مهددة بانقضاء المهلة')}</div>
+    <div class="card"><h3>${I('clock',18)} ملفات قاربت مهلتها القانونية على الانتهاء<span class="r">${near.length}</span></h3>${near.length?near.slice(0,6).map((p,i)=>`<div class="list-item" style="animation-delay:${i*30}ms" data-p="${p.id}"><div class="li-main"><b>${esc(names(p).p)}</b><small>${esc(names(p).e)}</small></div><span class="chip ${timer(p).ch}">${timer(p).label}</span></div>`).join(''):emptyB('check','لا توجد ملفات مهددة بانتهاء المهلة')}</div>
     <div class="card"><h3>${I('download',18)} آخر المستخلصات<span class="r">${pays.length}</span></h3>${pays.length?pays.map(({x,p},i)=>`<div class="list-item" style="animation-delay:${i*30}ms" data-p="${p.id}"><div class="li-main"><b>${money(x.value)}</b><small>المستخلص رقم ${x.n} · ${esc(names(p).p)}</small></div><span class="muted" style="font-size:12px">${dmy(x.at)}</span></div>`).join(''):emptyB('download','لم تُقيَّد مستخلصات بعد')}</div>
   </div>`;bindRows();};
 
@@ -326,7 +326,7 @@ PAGES.new=()=>{if(ME.role!=='sec'){$('#page').innerHTML=emptyB('key','هذه ا�
   </div>
   <div class="ncside">
     <div class="card" id="ncT">${ncTimer()}</div>
-    <div class="card mt" style="font-size:14px;line-height:1.8">يُحال الملف فور حفظه إلى <b>المدير العام</b> للتأشير عليه وإحالته إلى الإدارات المختصة، وتتولى <b>إدارة فحص العقود</b> رئاسة الدراسة وإصدار القرار.</div>
+    <div class="card mt" style="font-size:14px;line-height:1.8">يُحال الملف فور حفظه إلى <b>المدير العام</b> للتهميش عليه وإحالته إلى الإدارات المختصة، وتتولى <b>إدارة فحص العقود</b> رئاسة الدراسة وإصدار القرار.</div>
     <button class="btn btn-p btn-block mt" id="saveP">${I('send',17)} حفظ وإحالة إلى المدير العام</button>
   </div></div>`;
   $('#saveP').onclick=saveProject;
@@ -335,8 +335,8 @@ PAGES.new=()=>{if(ME.role!=='sec'){$('#page').innerHTML=emptyB('key','هذه ا�
 function ncTimer(){const st=fromIso(F.t.refDate),el=Math.max(1,Math.floor((dayStart(now())-st)/DAY)+1),left=LIMIT-el,dl=Math.max(0,el-1);
   const col=el>LIMIT?'var(--bad)':el>=26?'var(--em)':el>=21?'var(--warn)':'var(--ok)';
   return `<div class="muted" style="font-size:13px;font-weight:700">المهلة القانونية</div>
-    <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0"><span style="font-size:40px;font-weight:800;color:${col}">${Math.max(0,left)}</span>${el>LIMIT?'— انقضت المهلة':'يوماً متبقية'}</div>
-    <div class="muted" style="font-size:12.5px;line-height:1.8">تُحتسب المهلة من تاريخ كتاب العطاء: ${dLong(st)}<br>وتنقضي في: ${dLong(st+(LIMIT-1)*DAY)}<br>ولا يوقفها إلا تأشير المدير العام وإحالته.</div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0"><span style="font-size:40px;font-weight:800;color:${col}">${Math.max(0,left)}</span>${el>LIMIT?'— انتهت المهلة':'يوماً متبقية'}</div>
+    <div class="muted" style="font-size:12.5px;line-height:1.8">تُحتسب المهلة من تاريخ كتاب العطاء: ${dLong(st)}<br>وتنتهي في: ${dLong(st+(LIMIT-1)*DAY)}<br>ولا يوقفها إلا تهميش المدير العام وإحالته.</div>
     ${dl?`<div class="chip ch-warn mt" style="white-space:normal">يُقيَّد الملف بعد ${dys(dl)} من تاريخ الكتاب، ويُثبت التأخير في القيد</div>`:''}`;}
 function bindDocs(inp,box,arr){const i=$('#'+inp);if(!i)return;
   i.onchange=async()=>{const n=await readFiles(i.files);arr.push(...n);i.value='';$('#'+box).innerHTML=docsHtml(arr,1);toast('أُرفق '+n.length+' ملف');};
@@ -359,7 +359,7 @@ function saveProject(){
     owner:(F.owner||ent.name).trim(),location:(F.location||'').trim(),notes:'',tender:{ref:F.t.ref.trim(),refDate:F.t.refDate,subject:(F.t.subject||'').trim(),notes:(F.t.notes||'').trim(),docs:F.t.docs},
     contract:F.withC?contractOf(F.c):null,reviews:[{id:uid(),kind:F.withC?'both':'tender',submittedAt:t,status:'gm',annotation:'',referred:[],depNotes:{},decision:null,addressed:false}],payments:[],messages:[],log:[],a25:false,aExp:false};
   D.projects.push(p);logp(p,F.withC?'فُتح ملف المشروع وقُيِّد العطاء والعقد، وأُحيلا إلى المدير العام':'فُتح ملف المشروع وقُيِّد العطاء، وأُحيل إلى المدير العام');
-  const dl=entryDelay(p),tm=timer(p);notify('gm','ورود '+KIND[F.withC?'both':'tender']+' للتأشير — متبقٍّ '+dys(Math.max(0,tm.left))+' من المهلة',names(p).p+' · '+p.no,'new',p.id);
+  const dl=entryDelay(p),tm=timer(p);notify('gm','ورود '+KIND[F.withC?'both':'tender']+' للتهميش — متبقٍّ '+dys(Math.max(0,tm.left))+' من المهلة',names(p).p+' · '+p.no,'new',p.id);
   if(dl){logp(p,'ثبت قيد الملف بعد '+dys(dl)+' من تاريخ كتاب العطاء');notify('gm','قيد متأخر — '+p.no,'قُيِّد الملف بعد '+dys(dl)+' من تاريخ الكتاب، وتُحتسب المدة من تاريخ الكتاب','remind',p.id);}
   if(!save()){D.projects.pop();return;}F=null;toast('تم الحفظ والإحالة إلى المدير العام');go('projects');openProject(p.id);}
 
@@ -386,13 +386,13 @@ let CT='stages';
 function openProject(id){const p=D.projects.find(x=>x.id===id);if(!p||!visible(p))return toast('لا تملك صلاحية الاطلاع على هذا الملف',1);
   CT='stages';const w=modal(`${I('briefcase',18)} ${esc(names(p).p)}`,'','','cmodal');w.dataset.pid=id;renderPM(w);}
 function renderPM(w){const p=D.projects.find(x=>x.id===w.dataset.pid),n=names(p),t=timer(p),r=last(p),st=RST[r.status],sg=stage(p);
-  const txt=t.frozen?(t.over?'اتُّخذ الإجراء القانوني بعد انقضاء المهلة (اليوم '+t.el+')':'اتُّخذ الإجراء القانوني في اليوم '+t.el+' من المهلة'):t.over?'انقضت المهلة القانونية — تجاوز الرقابة على هذا المشروع':t.left>1?'متبقٍّ '+dys(t.left)+' على انقضاء المهلة القانونية':t.left===1?'متبقٍّ يوم واحد على انقضاء المهلة القانونية':'اليوم آخر أيام المهلة القانونية';
+  const txt=t.frozen?(t.over?'اتُّخذ الإجراء القانوني بعد انتهاء المهلة (اليوم '+t.el+')':'اتُّخذ الإجراء القانوني في اليوم '+t.el+' من المهلة'):t.over?'انتهت المهلة القانونية':t.left>1?'متبقٍّ '+dys(t.left)+' على انتهاء المهلة القانونية':t.left===1?'متبقٍّ يوم واحد على انتهاء المهلة القانونية':'اليوم آخر أيام المهلة القانونية';
   const dl=entryDelay(p);
   const ring=Math.min(1,t.el/LIMIT)*170,tabs=[['stages','المراحل والقرارات'],['pay','المستخلصات ('+p.payments.length+')'],['data','بيانات المشروع'],['chat','المراسلات ('+p.messages.length+')'],['log','سجل الإجراءات']];
   $('.mb2',w).innerHTML=`
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><span class="chip ${sg[1]}">${sg[0]}</span><span class="chip ${st[1]}">${st[0]}</span><span class="chip ch-n">${esc(p.no)}</span><span class="muted" style="font-size:13px">${esc(n.m)} › ${esc(n.e)}</span></div>
     <div class="tmr ${t.k}"><svg width="58" height="58" viewBox="0 0 64 64" role="img" aria-label="اليوم ${t.el} من 30"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="${ring} 170" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Tajawal">${t.el}</text></svg>
-      <div><b>${txt}</b><small>تاريخ كتاب العطاء ${dLong(fromIso(p.tender.refDate))} · انقضاء المهلة ${dLong(t.deadline)}${t.frozen?' · التأشير والإحالة '+dLong(tenderRv(p).referredAt):''}${dl?' · قُيِّد في المنظومة بعد '+dys(dl)+' من تاريخ الكتاب':''}</small></div></div>
+      <div><b>${txt}</b><small>تاريخ كتاب العطاء ${dLong(fromIso(p.tender.refDate))} · انتهاء المهلة ${dLong(t.deadline)}${t.frozen?' · التهميش والإحالة '+dLong(tenderRv(p).referredAt):''}${dl?' · قُيِّد في المنظومة بعد '+dys(dl)+' من تاريخ الكتاب':''}</small></div></div>
     <div class="card mt" style="padding:12px 14px">${stepsOf(p)}</div>
     <div class="tabs mt">${tabs.map(([k,l])=>`<button class="${CT===k?'on':''}" data-pm="${k}">${l}</button>`).join('')}</div>
     <div>${({stages:pmStages,pay:pmPay,data:pmData,chat:pmChat,log:pmLog})[CT](p)}</div>`;
@@ -405,11 +405,11 @@ function contractCard(p){const c=p.contract;return `<div class="card"><h3>${I('s
   <div style="grid-column:1/-1"><div class="k">القيمة كتابةً</div><div style="font-size:14px">${esc(tafqeet(c.value))}</div></div>
   <div><div class="k">الشركة المنفذة</div><div class="v">${esc(c.company)}</div></div><div><div class="k">الإضافة</div><div class="v">${esc(c.addition||'—')}</div></div></div>${docsHtml(c.docs)}</div>`;}
 function reviewBlock(p,r){
-  if(r.status==='gm'){if(ME.role!=='gm')return `<div class="card empty" style="padding:22px"><div class="e">${I('hourglass',28)}</div>${KIND[r.kind]} قيد التأشير لدى المدير العام</div>`;
-    return `<div class="card"><h3>${I('pen',18)} التأشير والإحالة — ${KIND[r.kind]}</h3>
-      <div class="field"><label>نص التأشيرة</label><textarea class="inp" id="annot" rows="3">يُحال إلى الإدارات المختصة للدراسة وإبداء الرأي، على أن تتولى إدارة فحص العقود رئاسة الدراسة وإصدار القرار.</textarea></div>
+  if(r.status==='gm'){if(ME.role!=='gm')return `<div class="card empty" style="padding:22px"><div class="e">${I('hourglass',28)}</div>${KIND[r.kind]} قيد التهميش لدى المدير العام</div>`;
+    return `<div class="card"><h3>${I('pen',18)} التهميش والإحالة — ${KIND[r.kind]}</h3>
+      <div class="field"><label>نص الهامش</label><textarea class="inp" id="annot" rows="3">يُحال إلى الإدارات المختصة للدراسة وإبداء الرأي، على أن تتولى إدارة فحص العقود رئاسة الدراسة وإصدار القرار.</textarea></div>
       <div class="field" style="margin:0"><label>الإدارات المحال إليها</label>${Object.entries(DEPS).map(([k,d])=>`<label class="chk"><input type="checkbox" class="depk" value="${k}" checked ${d.lead?'disabled':''}><span><b>${d.name}</b> · ${d.mgr}${d.lead?' <span class="chip ch-info">رئاسة الدراسة</span>':''}</span></label>`).join('')}</div></div>`;}
-  let h=`<div class="annot"><b>تأشيرة المدير العام:</b> ${esc(r.annotation||'—')}</div>`;
+  let h=`<div class="annot"><b>هامش المدير العام:</b> ${esc(r.annotation||'—')}</div>`;
   h+=r.referred.map(k=>{const d=DEPS[k];
     if(k==='fahs'){const x=r.decision;return `<div class="dep lead mt"><div class="dep-h"><b>${d.name} · ${d.mgr}</b><span class="chip ${x?(x.type==='approve'?'ch-ok':'ch-bad'):'ch-info'}">${x?(x.type==='approve'?'الموافقة':'الرفض')+' بتاريخ '+dmy(x.at):'رئاسة الدراسة · لم يصدر القرار'}</span></div>
       ${x?`<div style="font-size:14px"><b>${x.type==='approve'?'الملاحظات':'أسباب الرفض'}:</b> ${esc(x.notes)}</div>`:ME.role==='fahs'?`<div class="field" style="margin:0"><label>الملاحظات والتوصيات / أسباب الرفض</label><textarea class="inp" id="decN" rows="3" placeholder="يتعيّن تسبيب قرار الرفض"></textarea></div>`:''}</div>`;}
@@ -441,7 +441,7 @@ function pmChat(p){return `<div class="card"><div class="msgs">${p.messages.map(
 function pmLog(p){return `<div class="card">${p.log.slice().reverse().map(l=>`<div class="list-item" style="cursor:default">${av(userBy(l.by),32)}<div class="li-main"><b>${esc(l.text)}</b><small>${esc(userBy(l.by).name)} · ${dmy(l.at)}</small></div></div>`).join('')}
   <div class="muted" style="font-size:12px;margin-top:8px">في نسخة التشغيل: يُحفظ السجل بصورة نهائية لا تقبل الحذف أو التعديل، مع عنوان الجهاز.</div></div>`;}
 function pmFoot(p){const r=last(p);
-  if(CT==='stages'&&r.status==='gm'&&ME.role==='gm')return `<button class="btn btn-g" data-x>إغلاق</button><button class="btn btn-p" data-a="refer">${I('send',16)} التأشير والإحالة</button>`;
+  if(CT==='stages'&&r.status==='gm'&&ME.role==='gm')return `<button class="btn btn-g" data-x>إغلاق</button><button class="btn btn-p" data-a="refer">${I('send',16)} التهميش والإحالة</button>`;
   if(CT==='stages'&&r.status==='study'&&ME.role==='fahs')return `<button class="btn btn-bad" data-a="reject">${I('x',16)} رفض مسبَّب</button><button class="btn btn-ok" data-a="approve">${I('check',16)} الموافقة</button>`;
   if(CT==='stages'&&r.status==='rejected'&&!r.addressed&&ME.role==='gm')return `<button class="btn btn-p" data-a="addressed">${I('check',16)} إثبات مخاطبة الجهة بأسباب الرفض</button>`;
   if(CT==='stages'&&ME.role==='sec'&&!p.contract&&r.status==='approved')return `<button class="btn btn-p" data-a="addc">${I('plus',16)} إرفاق العقد وإحالته</button>`;
@@ -450,11 +450,11 @@ function pmFoot(p){const r=last(p);
 function refreshAll(w){renderPM(w);go(PAGE,true);}
 function bindPM(w,p){const r=last(p);
   $$('[data-a]',w).forEach(b=>b.onclick=()=>{const a=b.dataset.a;
-    if(a==='refer'){const txt=$('#annot',w).value.trim();if(!txt)return toast('يتعيّن إدخال نص التأشيرة',1);
+    if(a==='refer'){const txt=$('#annot',w).value.trim();if(!txt)return toast('يتعيّن إدخال نص الهامش',1);
       const deps=['fahs',...$$('.depk:checked',w).map(x=>x.value).filter(x=>x!=='fahs')];r.annotation=txt;r.referred=deps;r.status='study';r.referredAt=now();
-      logp(p,'التأشير على '+KIND[r.kind]+' وإحالته إلى: '+deps.map(d=>DEPS[d].name).join('، ')+(r===tenderRv(p)?' — اتُّخذ الإجراء القانوني في اليوم '+timer(p).el+' من المهلة':''));
+      logp(p,'التهميش على '+KIND[r.kind]+' وإحالته إلى: '+deps.map(d=>DEPS[d].name).join('، ')+(r===tenderRv(p)?' — اتُّخذ الإجراء القانوني في اليوم '+timer(p).el+' من المهلة':''));
       notify('fahs','إحالة '+KIND[r.kind]+' للدراسة وإصدار القرار',names(p).p+' · '+p.no,'refer',p.id);notify('amina','تمت إحالة '+KIND[r.kind],p.no+' أُحيل إلى الإدارات المختصة','refer',p.id);
-      save();toast('تم التأشير والإحالة');return refreshAll(w);}
+      save();toast('تم التهميش والإحالة');return refreshAll(w);}
     if(a==='approve'||a==='reject'){const notes=$('#decN',w).value.trim();if(a==='reject'&&!notes)return toast('يتعيّن تسبيب قرار الرفض',1);
       const cw=modal(a==='approve'?'تأكيد الموافقة':'تأكيد الرفض',`<div style="line-height:1.9">${a==='approve'?'سيُثبت قرار الموافقة على '+KIND[r.kind]+'، ويُشعَر كلٌّ من المدير العام والأمينة الإدارية.':'سيُثبت قرار الرفض مع أسبابه، ويُشعَر المدير العام لمخاطبة الجهة.'}<br><span class="muted" style="font-size:13px">لا يجوز تعديل القرار بعد إثباته.</span></div>`,`<button class="btn btn-g" data-x>إلغاء</button><button class="btn ${a==='approve'?'btn-ok':'btn-bad'}" id="cf">تأكيد</button>`,'sm');
       $('#cf',cw).onclick=()=>{r.decision={type:a,notes:notes||'دون ملاحظات',by:ME.u,at:now()};r.status=a==='approve'?'approved':'rejected';
@@ -469,7 +469,7 @@ function bindPM(w,p){const r=last(p);
       bindDocs('kFiles','kDocs',v.docs);
       $('#kOk',cw).onclick=()=>{const er=contractCheck(v);if(er)return toast(er,1);p.contract=contractOf(v);
         p.reviews.push({id:uid(),kind:'contract',submittedAt:now(),status:'gm',annotation:'',referred:[],depNotes:{},decision:null,addressed:false});
-        logp(p,'أُرفق العقد رقم '+p.contract.number+' وأُحيل إلى المدير العام');notify('gm','ورود العقد للتأشير',names(p).p+' · '+p.no,'new',p.id);
+        logp(p,'أُرفق العقد رقم '+p.contract.number+' وأُحيل إلى المدير العام');notify('gm','ورود العقد للتهميش',names(p).p+' · '+p.no,'new',p.id);
         if(!save())return;closeModal(cw);toast('تم إرفاق العقد وإحالته إلى المدير العام');refreshAll(w);};return;}
     if(a==='addpay'){const n=p.payments.length+1,docs=[];
       const pw=modal('قيد المستخلص رقم '+n,`<div class="field"><label>قيمة المستخلص (بالدينار الليبي) ${R}</label><input class="inp" id="pV" inputmode="numeric"></div><div class="muted" id="pW" style="font-size:13px;margin:-6px 0 12px">—</div>
