@@ -1568,3 +1568,12 @@ mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   body:not(.printing) .main{margin:0!important}body:not(.printing) .qbody{display:block}}
 .qtable{overflow-x:auto;max-width:100%}.qres{min-width:0}
 .qtable table{min-width:1180px}.qtable td:first-child{min-width:230px}.qtable td:nth-child(2){min-width:200px}.qtable td .chip{white-space:nowrap}
+/* المذكرة بخط اليد والحبر الأزرق */
+.a4.hand{font-family:'Aref Ruqaa','Amiri',serif;color:#1c3a9e;font-size:23px;line-height:2.15;text-shadow:0 0 .4px rgba(28,58,158,.55);letter-spacing:.1px}
+.a4.hand b{font-weight:700;color:#14307f}
+.a4.hand .a4-date{font-size:20px}.a4.hand .a4-to{font-size:24px}.a4.hand .a4-subj{font-size:23px}
+.a4.hand .a4-sign b{font-size:25px}.a4.hand .a4-sigl{color:#1c3a9e}
+.a4.hand .a4-foot{font-family:Tajawal,sans-serif;color:#888;text-shadow:none}
+.curin{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px}
+.msum{font-size:19px!important;line-height:1.35}
+.a4.hand{text-align:right}
